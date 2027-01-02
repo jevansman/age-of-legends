@@ -1,0 +1,91 @@
+{
+  "id": "MAP_MT_SILVER_1F_REDS_CAMP",
+  "name": "MtSilver_1F_RedsCamp",
+  "layout": "LAYOUT_MT_SILVER_1F_REDS_CAMP",
+  "music": "MUS_HG_LIGHTHOUSE",
+  "region_map_section": "MAPSEC_AOL_MT_SILVER",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_REDS_CAMP_TENT",
+      "graphics_id": "OBJ_EVENT_GFX_AOL_RED_TENT",
+      "x": 14,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtSilver_1F_RedsCamp_EventScript_Tent",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_REDS_CAMP_FIRE",
+      "graphics_id": "OBJ_EVENT_GFX_AOL_CAMPFIRE",
+      "x": 14,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_REDS_CAMP_STEAM",
+      "graphics_id": "OBJ_EVENT_GFX_AOL_SPRING_STEAM",
+      "x": 20,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 17,
+      "y": 32,
+      "elevation": 0,
+      "dest_map": "MAP_MT_SILVER_1F_WATERFALL_ROOM",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "MtSilver_1F_RedsCamp_EventScript_HotSpring"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "MtSilver_1F_RedsCamp_EventScript_LeftSpring"
+    }
+  ],
+  "bg_events": [],
+  "region": "REGION_JOHTO"
+}

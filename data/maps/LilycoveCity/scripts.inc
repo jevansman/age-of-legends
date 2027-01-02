@@ -1,0 +1,518 @@
+LilycoveCity_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_OnTransition
+	map_script MAP_SCRIPT_ON_LOAD, LilycoveCity_OnLoad
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LilycoveCity_OnWarpAoL
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, LilycoveCity_OnFrameAoL
+	.byte 0
+
+@ Age of Legends: Aqua and Magma's signal tower over their hideout, and the war's third cutaway, where
+@ ARCEUS's Judgment brings it down (VAR_AOL_WAR_SCENE 11; see age_of_legends_war.inc)
+LilycoveCity_OnWarpAoL:
+	map_script_2 VAR_AOL_WAR_SCENE, 11, AoL_EventScript_WarLilycoveHide
+	.2byte 0
+
+LilycoveCity_OnFrameAoL:
+	map_script_2 VAR_AOL_WAR_SCENE, 11, AoL_EventScript_WarLilycove
+	.2byte 0
+
+LilycoveCity_OnTransition:
+	call_if_eq VAR_AOL_WAR_SCENE, 11, AoL_EventScript_WarGoldenrodMusic
+	call AoL_EventScript_LYTowerSetup
+	setflag FLAG_VISITED_LILYCOVE_CITY
+	setvar VAR_CONTEST_HALL_STATE, 0
+	setflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
+	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
+	call Common_EventScript_SetupRivalGfxId
+	end
+
+LilycoveCity_OnLoad:
+	call AoL_EventScript_LYTowerOnLoad
+	call_if_unset FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_SetWailmerMetatiles
+	end
+
+LilycoveCity_EventScript_SetWailmerMetatiles::
+	setmetatile 76, 21, METATILE_Lilycove_Wailmer0, TRUE
+	setmetatile 77, 21, METATILE_Lilycove_Wailmer1, TRUE
+	setmetatile 76, 22, METATILE_Lilycove_Wailmer2, TRUE
+	setmetatile 77, 22, METATILE_Lilycove_Wailmer3, TRUE
+	setmetatile 76, 23, METATILE_Lilycove_Wailmer0_Alt, TRUE
+	setmetatile 77, 23, METATILE_Lilycove_Wailmer1_Alt, TRUE
+	setmetatile 76, 24, METATILE_Lilycove_Wailmer2, TRUE
+	setmetatile 77, 24, METATILE_Lilycove_Wailmer3, TRUE
+	setmetatile 77, 25, METATILE_Lilycove_Wailmer0_Alt, TRUE
+	setmetatile 78, 25, METATILE_Lilycove_Wailmer1_Alt, TRUE
+	setmetatile 77, 26, METATILE_Lilycove_Wailmer2, TRUE
+	setmetatile 78, 26, METATILE_Lilycove_Wailmer3, TRUE
+	return
+
+LilycoveCity_EventScript_BerryGentleman::
+	lock
+	faceplayer
+	dotimebasedevents
+	goto_if_set FLAG_DAILY_LILYCOVE_RECEIVED_BERRY, LilycoveCity_EventScript_ReceivedBerry
+	msgbox LilycoveCity_Text_BerrySuitsYou, MSGBOX_DEFAULT
+	giverandomberry BERRY_ID_CHERI, BERRY_ID_SITRUS
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_DAILY_LILYCOVE_RECEIVED_BERRY
+	msgbox LilycoveCity_Text_BecauseYoureTrainer, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_ReceivedBerry::
+	msgbox LilycoveCity_Text_PokeblocksSuitPokemon, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_Man3::
+	msgbox LilycoveCity_Text_ContestHallInTown, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_Girl::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_BADGE07_GET, LilycoveCity_EventScript_GirlAquaGone
+	msgbox LilycoveCity_Text_StrangeCaveInCove, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_GirlAquaGone::
+	msgbox LilycoveCity_Text_GoingToMoveDeleterForHMs, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_RichBoy::
+	msgbox LilycoveCity_Text_ImFromKanto, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_Sailor2::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_Sailor2AquaGone
+	msgbox LilycoveCity_Text_TeamAquaBeenTrainingWailmer, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_Sailor2AquaGone::
+	msgbox LilycoveCity_Text_SomeonePuntedTeamAquaOut, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_Woman2::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_Woman2AquaGone
+	msgbox LilycoveCity_Text_SomeoneStoleMyPokemon, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_Woman2AquaGone::
+	msgbox LilycoveCity_Text_MissingPokemonCameBack, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_Man2::
+	msgbox LilycoveCity_Text_ImArtDealer, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_ExpertM1::
+	msgbox LilycoveCity_Text_SeaRemainsForeverYoung, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_ExpertF::
+	msgbox LilycoveCity_Text_SixtyYearsAgoHusbandProposed, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_ExpertM2::
+	lock
+	faceplayer
+	goto_if_set FLAG_HOENN_BADGE07_GET, LilycoveCity_EventScript_ExpertM2AquaGone
+	msgbox LilycoveCity_Text_TeamAquaRenovatedCavern, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_ExpertM2AquaGone::
+	msgbox LilycoveCity_Text_TeamAquaLotGoneForGood, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_EventScript_Sailor1::
+	msgbox LilycoveCity_Text_HeardTowerCalledSkyPillar, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_FatMan::
+	msgbox LilycoveCity_Text_SawTallTowerOnRoute131, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_Man1::
+	lockall
+	msgbox LilycoveCity_Text_JustArrivedAndSawRarePokemon, MSGBOX_NPC
+	applymovement LOCALID_LILYCOVE_MAN_1, Common_Movement_FaceOriginalDirection
+	end
+
+LilycoveCity_EventScript_Woman1::
+	lockall
+	msgbox LilycoveCity_Text_HoneymoonVowToSeeRarePokemon, MSGBOX_NPC
+	applymovement LOCALID_LILYCOVE_WOMAN_1, Common_Movement_FaceOriginalDirection
+	end
+
+LilycoveCity_EventScript_CitySign::
+	msgbox LilycoveCity_Text_CitySign, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_ContestHallSign::
+	msgbox LilycoveCity_Text_ContestHallSign, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_MotelSign::
+	msgbox LilycoveCity_Text_MotelSign, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_MuseumSign::
+	lockall
+	specialvar VAR_0x8004, CountPlayerMuseumPaintings
+	switch VAR_0x8004
+	case 0, LilycoveCity_EventScript_MuseumSignNoPaintings
+	msgbox LilycoveCity_Text_MuseumSignPlayersExhibit, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LilycoveCity_EventScript_MuseumSignNoPaintings::
+	msgbox LilycoveCity_Text_MuseumSign, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LilycoveCity_EventScript_HarborSign::
+	lockall
+	goto_if_set FLAG_HOENN_GAME_CLEAR, LilycoveCity_EventScript_HarborSignFerryReady
+	msgbox LilycoveCity_Text_HarborSignUnderConstruction, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LilycoveCity_EventScript_HarborSignFerryReady::
+	msgbox LilycoveCity_Text_HarborSign, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LilycoveCity_EventScript_TrainerFanClubSign::
+	msgbox LilycoveCity_Text_TrainerFanClubSign, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_DepartmentStoreSign::
+	msgbox LilycoveCity_Text_DepartmentStoreSign, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_MoveDeletersHouseSign::
+	msgbox LilycoveCity_Text_MoveDeletersHouseSign, MSGBOX_SIGN
+	end
+
+LilycoveCity_EventScript_WailmerTrainerGrunt::
+	lockall
+	goto_if_set FLAG_MET_WAILMER_TRAINER, LilycoveCity_EventScript_MetWailmerTrainer
+	msgbox LilycoveCity_Text_WailmerLeapOutOfWater, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox LilycoveCity_Text_GetLostMessingUpTraining, MSGBOX_DEFAULT
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	setflag FLAG_MET_WAILMER_TRAINER
+	releaseall
+	end
+
+LilycoveCity_EventScript_MetWailmerTrainer::
+	msgbox LilycoveCity_Text_WailmerLeapOutOfWater, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LilycoveCity_EventScript_AquaGrunt1::
+	msgbox LilycoveCity_Text_MovedLootIntoHideoutToday, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_AquaGrunt2::
+	msgbox LilycoveCity_Text_ChanceToDoBigThings, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_AquaGrunt3::
+	msgbox LilycoveCity_Text_DontGoNearCaveInCove, MSGBOX_NPC
+	end
+
+LilycoveCity_EventScript_AquaGrunt4::
+	msgbox LilycoveCity_Text_IfWorldBecomesOurs, MSGBOX_NPC
+	end
+
+@ AoL NOT IN THIS GAME: the Emerald rival (May/Brendan) battle - hidden for good by FLAG_HIDE_LILYCOVE_CITY_RIVAL. Never runs; kept so the map builds.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LilycoveCity_EventScript_SchoolKidM::
+	lock
+	faceplayer
+	msgbox LilycoveCity_Text_DoYouKnowAboutBerryBlender, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, YES, LilycoveCity_EventScript_KnowAboutBerryBlender
+	call_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DontKnowAboutBerryBlender
+	release
+	end
+
+LilycoveCity_EventScript_KnowAboutBerryBlender::
+	msgbox LilycoveCity_Text_FasterSpinBetterPokeblocks, MSGBOX_DEFAULT
+	return
+
+LilycoveCity_EventScript_DontKnowAboutBerryBlender::
+	msgbox LilycoveCity_Text_ExplainBerryBlender, MSGBOX_DEFAULT
+	return
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LilycoveCity_Text_MovedLootIntoHideoutToday:
+	.string "Fufufu…\p"
+	.string "We moved more loot into our secret\n"
+	.string "Hideout today…\p"
+	.string "Wh-who are you?!\n"
+	.string "I was just talking to myself!$"
+
+LilycoveCity_Text_ChanceToDoBigThings:
+	.string "I'm just a Grunt, so I don't know what\n"
+	.string "the Boss is thinking…\p"
+	.string "But being on Team Aqua, I know I'll get\n"
+	.string "the chance to do big things!\p"
+	.string "Wh-who are you?!\n"
+	.string "I was just talking to myself!$"
+
+LilycoveCity_Text_DontGoNearCaveInCove:
+	.string "Hey, you!\p"
+	.string "Don't go near the cave in the cove!\p"
+	.string "Why? You don't need a reason why!\n"
+	.string "I'm an adult, so you just listen to me!$"
+
+LilycoveCity_Text_IfWorldBecomesOurs:
+	.string "If this whole wide world becomes ours,\n"
+	.string "Team Aqua's, it will be a happier\l"
+	.string "place for Pokémon, too.$"
+
+LilycoveCity_Text_WailmerLeapOutOfWater:
+	.string "There! Wailmer!\n"
+	.string "Leap out of the water now!$"
+
+LilycoveCity_Text_GetLostMessingUpTraining:
+	.string "Hunh? What do you want?\p"
+	.string "You're messing up our training,\n"
+	.string "so can you, like, get lost?$"
+
+LilycoveCity_Text_ContestHallInTown:
+	.string "There's a Pokémon Contest Hall\n"
+	.string "right in this here town. \p"
+	.string "That means well-raised Pokémon will\n"
+	.string "come from all over the country.\p"
+	.string "My heart swells with excitement!$"
+
+LilycoveCity_Text_StrangeCaveInCove:
+	.string "Have you seen that strange cave in\n"
+	.string "the cove at the edge of town?$"
+
+LilycoveCity_Text_GoingToMoveDeleterForHMs:
+	.string "I'm going to teach my Pokémon some new\n"
+	.string "moves for entering a Contest.\p"
+	.string "So, I'm going to see the Move Deleter\n"
+	.string "and make it forget some old moves.$"
+
+LilycoveCity_Text_ImFromKanto:
+	.string "I came from Kanto.\p"
+	.string "The Hoenn region is beautiful with\n"
+	.string "all its water and verdant nature.\p"
+	.string "Hunh? Wait a second…\p"
+	.string "Could there be rare Pokémon that live\n"
+	.string "only in this area?$"
+
+LilycoveCity_Text_TeamAquaBeenTrainingWailmer:
+	.string "Team Aqua's been training their\n"
+	.string "Wailmer in the cove.\p"
+	.string "We sailors can't get our boats out\n"
+	.string "to sea with them in the way!$"
+
+LilycoveCity_Text_SomeonePuntedTeamAquaOut:
+	.string "Ahoy, did you know?\p"
+	.string "Someone punted Team Aqua out of\n"
+	.string "the way for us!\p"
+	.string "That got the Wailmer out of the cove,\n"
+	.string "so we can get our boats out again.$"
+
+LilycoveCity_Text_SomeoneStoleMyPokemon:
+	.string "I was taking a relaxing snooze at the\n"
+	.string "seaside inn to the sound of waves…\p"
+	.string "When someone stole my Pokémon!\p"
+	.string "Who's the abductor?\n"
+	.string "Team Aqua? Is it Team Aqua?$"
+
+LilycoveCity_Text_MissingPokemonCameBack:
+	.string "My missing Pokémon…\n"
+	.string "It came back without me noticing!$"
+
+LilycoveCity_Text_ImArtDealer:
+	.string "I'm an Art Dealer.\p"
+	.string "I am a buyer and seller of fine art,\n"
+	.string "especially paintings.\p"
+	.string "I've heard that the Museum here has\n"
+	.string "magnificent works on exhibit…$"
+
+LilycoveCity_Text_SeaRemainsForeverYoung:
+	.string "Even as we grow old and wrinkled,\n"
+	.string "the sea remains forever young with\l"
+	.string "the vivid brilliance of life…\p"
+	.string "Fwohoho fwohohohoho…$"
+
+LilycoveCity_Text_SixtyYearsAgoHusbandProposed:
+	.string "It was sixty years ago that my husband\n"
+	.string "proposed to me here.\l"
+	.string "The sea remains as beautiful as ever.\p"
+	.string "Mufufufu mufufufufufu…$"
+
+LilycoveCity_Text_TeamAquaRenovatedCavern:
+	.string "Hm, you know of the peculiar cavern\n"
+	.string "in this cove?\p"
+	.string "That had been a natural formation,\n"
+	.string "but then that Team Aqua lot came\l"
+	.string "along and made their renovations.\p"
+	.string "Now there's that tower on top of it!\n"
+	.string "Aqua and Magma built it together, if\l"
+	.string "you can believe it.\p"
+	.string "Those great dishes on top of it hum\n"
+	.string "all night long. Can't sleep a wink!$"
+
+LilycoveCity_Text_TeamAquaLotGoneForGood:
+	.string "That cave in the cove…\p"
+	.string "Nobody's been in or out for ages.\p"
+	.string "But that tower's still standing over\n"
+	.string "it, and those dishes still hum away.\l"
+	.string "Whoever's listening, it isn't us.$"
+
+LilycoveCity_Text_CitySign:
+	.string "Lilycove City\p"
+	.string "“Where the land ends and the\n"
+	.string "sea begins.”$"
+
+LilycoveCity_Text_ContestHallSign:
+	.string "Pokémon Contest Hall\n"
+	.string "“The gathering place for Trainers!”$"
+
+LilycoveCity_Text_MotelSign:
+	.string "Cove Lily Motel\p"
+	.string "“Remember us as Cove Lily of\n"
+	.string "Lilycove.”$"
+
+LilycoveCity_Text_MuseumSign:
+	.string "Lilycove Museum\p"
+	.string "“Pokémon Masterpiece Collection\n"
+	.string "on exhibit!”$"
+
+LilycoveCity_Text_MuseumSignPlayersExhibit:
+	.string "Lilycove Museum\p"
+	.string "“{PLAYER}'s Pokémon Collection\n"
+	.string "on exhibit!”$"
+
+LilycoveCity_Text_HarborSignUnderConstruction:
+	.string "Lilycove City Harbor\p"
+	.string "“The ferry S.S. Tidal is under\n"
+	.string "construction in Slateport City.\p"
+	.string "“Service is scheduled to begin\n"
+	.string "shortly.”$"
+
+LilycoveCity_Text_HarborSign:
+	.string "Lilycove City Harbor\p"
+	.string "“Enjoy a delightful cruise on\n"
+	.string "the ferry S.S. Tidal.”$"
+
+LilycoveCity_Text_TrainerFanClubSign:
+	.string "Pokémon Trainer Fan Club\p"
+	.string "The names of Trainers are scribbled\n"
+	.string "all over the sign…$"
+
+LilycoveCity_Text_DepartmentStoreSign:
+	.string "Lilycove Department Store\p"
+	.string "“Overflowing with great merchandise\n"
+	.string "and excitement!\p"
+	.string "“A great place to find that something\n"
+	.string "you need!”$"
+
+LilycoveCity_Text_MoveDeletersHouseSign:
+	.string "Move Deleter's House\p"
+	.string "“Unwanted Pokémon moves deleted.”$"
+
+LilycoveCity_Text_DoYouKnowAboutBerryBlender:
+	.string "Do you know which Berries are good\n"
+	.string "to hold in battle?$"
+
+LilycoveCity_Text_FasterSpinBetterPokeblocks:
+	.string "Then you'll have plenty of Sitrus and\n"
+	.string "Lum Berries, right?\p"
+	.string "You can grow more in soft soil. Water\n"
+	.string "them and you'll get a better crop!$"
+
+LilycoveCity_Text_ExplainBerryBlender:
+	.string "A Sitrus Berry restores HP, and a Lum\n"
+	.string "Berry cures any status problem.\p"
+	.string "Your Pokémon will eat them all by\n"
+	.string "itself when it needs to.$"
+
+LilycoveCity_Text_HeardTowerCalledSkyPillar:
+	.string "I heard there's a tower somewhere out\n"
+	.string "on the sea routes.\p"
+	.string "It's called the Sky Pillar, I hear.$"
+
+LilycoveCity_Text_SawTallTowerOnRoute131:
+	.string "I saw this tall tower somewhere\n"
+	.string "around Route 131.\p"
+	.string "Could that possibly be…?$"
+
+LilycoveCity_Text_JustArrivedAndSawRarePokemon:
+	.string "We just arrived here on our\n"
+	.string "honeymoon vacation.\p"
+	.string "We happened to see a Dragon-type\n"
+	.string "Pokémon flying way up in the sky.\p"
+	.string "Do cool Pokémon like that live in\n"
+	.string "the Hoenn region?$"
+
+LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
+	.string "On our honeymoon, we vowed to see as\n"
+	.string "many rare Pokémon as we can.\p"
+	.string "So we were delighted to see a rare\n"
+	.string "Pokémon as soon as we arrived.\p"
+	.string "I mean, we are totally happy!$"
+

@@ -1,0 +1,31 @@
+CherrygroveCity_House1_MapScripts::
+	.byte 0
+
+CherrygroveCity_House1_EventScript_Chat1::
+	lock
+	faceplayer
+	msgbox Johto_CherrygroveCity_GymSpeechHouse_Text_PokefanM, MSGBOX_DEFAULT
+	release
+	end
+
+CherrygroveCity_House1_EventScript_Chat2::
+	lock
+	faceplayer
+	msgbox Johto_CherrygroveCity_GymSpeechHouse_Text_BugCatcher, MSGBOX_DEFAULT
+	release
+	end
+
+Johto_CherrygroveCity_GymSpeechHouse_Text_PokefanM:
+	.string "You're trying to see how good\n"
+	.string "you are as a Pokémon Trainer?\p"
+	.string "You better visit the Pokémon\n"
+	.string "Gyms all over Johto and collect\l"
+	.string "Badges.$"
+
+Johto_CherrygroveCity_GymSpeechHouse_Text_BugCatcher:
+	.string "When I get older, I'm going to\n"
+	.string "be a Gym Leader!\p"
+	.string "I make my Pokémon battle with\n"
+	.string "my friend's to make them\l"
+	.string "tougher!$"
+

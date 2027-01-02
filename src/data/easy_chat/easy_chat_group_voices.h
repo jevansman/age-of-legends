@@ -1,0 +1,380 @@
+const struct EasyChatWordInfo gEasyChatGroup_Voices[] = {
+    [EC_INDEX(EC_WORD_EXCL)] =
+    {
+        .text = COMPOUND_STRING("!"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_EXCL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_EXCL_EXCL)] =
+    {
+        .text = COMPOUND_STRING("!!"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_EXCL_EXCL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_QUES_EXCL)] =
+    {
+        .text = COMPOUND_STRING("?!"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_DASH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_QUES)] =
+    {
+        .text = COMPOUND_STRING("?"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_DASH_DASH_DASH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_ELLIPSIS)] =
+    {
+        .text = COMPOUND_STRING("…"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_ELLIPSIS),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_ELLIPSIS_EXCL)] =
+    {
+        .text = COMPOUND_STRING("…!"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_ELLIPSIS_EXCL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS)] =
+    {
+        .text = COMPOUND_STRING("………"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_ELLIPSIS_ELLIPSIS_ELLIPSIS),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_DASH)] =
+    {
+        .text = COMPOUND_STRING("-"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_QUES),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_DASH_DASH_DASH)] =
+    {
+        .text = COMPOUND_STRING("- - -"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_QUES_EXCL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_UH_OH)] =
+    {
+        .text = COMPOUND_STRING("Uh-oh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_AGREE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_WAAAH)] =
+    {
+        .text = COMPOUND_STRING("Waaah"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_AHAHA),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_AHAHA)] =
+    {
+        .text = COMPOUND_STRING("Ahaha"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_AIYEEH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OH_QUES)] =
+    {
+        .text = COMPOUND_STRING("Oh?"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_ARRGH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_NOPE)] =
+    {
+        .text = COMPOUND_STRING("Nope"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_AWW),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_URGH)] =
+    {
+        .text = COMPOUND_STRING("Urgh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_CRIES),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HMM)] =
+    {
+        .text = COMPOUND_STRING("Hmm"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_CRY),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_WHOAH)] =
+    {
+        .text = COMPOUND_STRING("Whoah"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_EEK),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_WROOOAAR_EXCL)] =
+    {
+        .text = COMPOUND_STRING("Wroooaar!"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_EH_QUES),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_WOW)] =
+    {
+        .text = COMPOUND_STRING("Wow"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_EHEHE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_GIGGLE)] =
+    {
+        .text = COMPOUND_STRING("Giggle"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_FUFUFU),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_SIGH)] =
+    {
+        .text = COMPOUND_STRING("Sigh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_GIGGLE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_UNBELIEVABLE)] =
+    {
+        .text = COMPOUND_STRING("Unbelievable"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_GRAAAH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_CRIES)] =
+    {
+        .text = COMPOUND_STRING("Cries"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_GWAH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_AGREE)] =
+    {
+        .text = COMPOUND_STRING("Agree"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_GWAHAHAHA),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_EH_QUES)] =
+    {
+        .text = COMPOUND_STRING("Eh?"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HAH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_CRY)] =
+    {
+        .text = COMPOUND_STRING("Cry"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HAHAHA),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_EHEHE)] =
+    {
+        .text = COMPOUND_STRING("Ehehe"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HEH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OI_OI_OI)] =
+    {
+        .text = COMPOUND_STRING("Oi, oi, oi"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HEHE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OH_YEAH)] =
+    {
+        .text = COMPOUND_STRING("Oh, yeah"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HEHEHE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OH)] =
+    {
+        .text = COMPOUND_STRING("Oh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HIYAH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OOPS)] =
+    {
+        .text = COMPOUND_STRING("Oops"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HMM),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_SHOCKED)] =
+    {
+        .text = COMPOUND_STRING("Shocked"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HOHOHO),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_EEK)] =
+    {
+        .text = COMPOUND_STRING("Eek"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_HUMPH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_GRAAAH)] =
+    {
+        .text = COMPOUND_STRING("Graaah"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_LALALA),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_GWAHAHAHA)] =
+    {
+        .text = COMPOUND_STRING("Gwahahaha"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_LOL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_WAY)] =
+    {
+        .text = COMPOUND_STRING("Way"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_MMM),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_TCH)] =
+    {
+        .text = COMPOUND_STRING("Tch"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_MUFUFU),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HEHE)] =
+    {
+        .text = COMPOUND_STRING("Hehe"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_NOPE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HAH)] =
+    {
+        .text = COMPOUND_STRING("Hah"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_YUP)] =
+    {
+        .text = COMPOUND_STRING("Yup"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OH_DEAR),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HAHAHA)] =
+    {
+        .text = COMPOUND_STRING("Hahaha"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OH_YEAH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_AIYEEH)] =
+    {
+        .text = COMPOUND_STRING("Aiyeeh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OH_KAY),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HIYAH)] =
+    {
+        .text = COMPOUND_STRING("Hiyah"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OH_QUES),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_FUFUFU)] =
+    {
+        .text = COMPOUND_STRING("Fufufu"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OI_OI_OI),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_LOL)] =
+    {
+        .text = COMPOUND_STRING("LOL"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OKAY),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_SNORT)] =
+    {
+        .text = COMPOUND_STRING("Snort"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_OOPS),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HUMPH)] =
+    {
+        .text = COMPOUND_STRING("Humph"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SHOCKED),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HEHEHE)] =
+    {
+        .text = COMPOUND_STRING("Hehehe"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SIGH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HEH)] =
+    {
+        .text = COMPOUND_STRING("Heh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_SNORT),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_HOHOHO)] =
+    {
+        .text = COMPOUND_STRING("Hohoho"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_TCH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_UH_HUH)] =
+    {
+        .text = COMPOUND_STRING("Uh-huh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_UH_HUH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OH_DEAR)] =
+    {
+        .text = COMPOUND_STRING("Oh, dear"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_UH_OH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_ARRGH)] =
+    {
+        .text = COMPOUND_STRING("Arrgh"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_UNBELIEVABLE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_MUFUFU)] =
+    {
+        .text = COMPOUND_STRING("Mufufu"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_URGH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_MMM)] =
+    {
+        .text = COMPOUND_STRING("Mmm"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WAAAH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OH_KAY)] =
+    {
+        .text = COMPOUND_STRING("Oh-kay"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WAHAHAHA),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_OKAY)] =
+    {
+        .text = COMPOUND_STRING("Okay"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WAY),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_LALALA)] =
+    {
+        .text = COMPOUND_STRING("Lalala"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WHOAH),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_YAY)] =
+    {
+        .text = COMPOUND_STRING("Yay"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WOW),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_AWW)] =
+    {
+        .text = COMPOUND_STRING("Aww"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WOWEE),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_WOWEE)] =
+    {
+        .text = COMPOUND_STRING("Wowee"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_WROOOAAR_EXCL),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_GWAH)] =
+    {
+        .text = COMPOUND_STRING("Gwah"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_YAY),
+        .enabled = TRUE,
+    },
+    [EC_INDEX(EC_WORD_WAHAHAHA)] =
+    {
+        .text = COMPOUND_STRING("Wahahaha"),
+        .alphabeticalOrder = EC_INDEX(EC_WORD_YUP),
+        .enabled = TRUE,
+    },
+};

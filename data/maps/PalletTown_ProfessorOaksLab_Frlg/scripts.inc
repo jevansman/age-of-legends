@@ -1,0 +1,1942 @@
+.equ PLAYER_STARTER_NUM,      VAR_TEMP_1
+.equ PLAYER_STARTER_SPECIES,  VAR_TEMP_2
+.equ RIVAL_STARTER_SPECIES,   VAR_TEMP_3
+.equ RIVAL_STARTER_ID,        VAR_TEMP_4
+
+.equ SHOWED_OAK_COMPLETE_DEX, FLAG_TEMP_2
+
+PalletTown_ProfessorOaksLab_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, PalletTown_ProfessorOaksLab_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, PalletTown_ProfessorOaksLab_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, PalletTown_ProfessorOaksLab_OnFrame
+	.byte 0
+
+PalletTown_ProfessorOaksLab_OnTransition::
+	setflag FLAG_VISITED_OAKS_LAB
+	call AoL_EventScript_LabAftermathSetup
+	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForStarterScene
+	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_ReadyOakForNationalDexScene
+	call_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_SetNationalDexSceneFinished
+	call_if_set FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL, PalletTown_ProfessorOaksLab_EventScript_SetSkipPokeBallCheck
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_SetSkipPokeBallCheck::
+	setflag FLAG_OAK_SKIP_22_RIVAL_CHECK
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_SetNationalDexSceneFinished::
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_ReadyOakForStarterScene::
+	@ the author: OAK is in his lab from the start (he no longer walks in with you)
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_ReadyOakForNationalDexScene::
+	setobjectxyperm LOCALID_OAKS_LAB_PROF_OAK, 6, 11
+	setobjectmovementtype LOCALID_OAKS_LAB_PROF_OAK, MOVEMENT_TYPE_FACE_UP
+	return
+
+PalletTown_ProfessorOaksLab_OnWarp::
+	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_EventScript_ReadyPlayerForStarterScene
+	.2byte 0
+
+PalletTown_ProfessorOaksLab_EventScript_ReadyPlayerForStarterScene::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+PalletTown_ProfessorOaksLab_OnFrame::
+	map_script_2 VAR_AOL_KANTO_STORY, 4, AoL_EventScript_LabAftermath
+	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 1, PalletTown_ProfessorOaksLab_ChooseStarterScene
+	map_script_2 VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 7, PalletTown_ProfessorOaksLab_EventScript_EnterForNationalDexScene
+	.2byte 0
+
+PalletTown_ProfessorOaksLab_EventScript_EnterForNationalDexScene:: @ 8169002 
+	lockall
+	setvar VAR_FACING, DIR_NORTH
+	textcolor NPC_TEXT_COLOR_MALE
+	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerEnter
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_NationalDexScene
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakSightingsOfRareMons
+	closemessage
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterEastWest
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterEastWest
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalJustLetMeHandleEverything
+	fadedefaultbgm
+	msgbox PalletTown_ProfessorOaksLab_Text_OakNeedYourHelpTooNeedToSeePokedexes
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_PlayerFaceOakNorth
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_PlayerFaceOakWest
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTookBothPokedexUnits
+	closemessage
+	call EventScript_RestorePrevTextColor
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskEast
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskWest
+	addobject LOCALID_POKEDEX_1
+	addobject LOCALID_POKEDEX_2
+	delay 30
+	msgbox PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData
+	closemessage
+	removeobject LOCALID_POKEDEX_1
+	removeobject LOCALID_POKEDEX_2
+	delay 30
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverEast
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverWest
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	message PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded
+	waitmessage
+	waitfanfare
+	call EventScript_RestorePrevTextColor
+	special EnableNationalPokedex
+	msgbox PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex
+	closemessage
+	playbgm MUS_RG_RIVAL_EXIT, 0
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_RivalExitNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_RivalExit
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_RivalExit
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_RivalExit
+	removeobject LOCALID_OAKS_LAB_RIVAL
+	removeobject LOCALID_OAKS_LAB_PIKACHU
+	fadedefaultbgm
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterNorth::
+	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 5, 10
+	addobject LOCALID_OAKS_LAB_RIVAL
+	setobjectxyperm LOCALID_OAKS_LAB_PIKACHU, 5, 10
+	addobject LOCALID_OAKS_LAB_PIKACHU
+	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchRivalEnterNorth
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalEnter
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalEnter_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterEastWest::
+	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 6, 10
+	addobject LOCALID_OAKS_LAB_RIVAL
+	setobjectxyperm LOCALID_OAKS_LAB_PIKACHU, 6, 10
+	addobject LOCALID_OAKS_LAB_PIKACHU
+	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchRivalEnterEastWest
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalEnter
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalEnter_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterSouth::
+	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 6, 10
+	addobject LOCALID_OAKS_LAB_RIVAL
+	setobjectxyperm LOCALID_OAKS_LAB_PIKACHU, 6, 10
+	addobject LOCALID_OAKS_LAB_PIKACHU
+	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalEnter
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalEnter_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_PlayerFaceOakNorth::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_PlayerFaceOakWest::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskNorth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesToDesk
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskSouth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesToDeskSouth
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDesk
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDesk
+	waitmovement LOCALID_OAKS_LAB_PROF_OAK
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskEast::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesToDesk
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDeskEast
+	waitmovement LOCALID_OAKS_LAB_PROF_OAK
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesToDeskWest::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesToDesk
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_Movement_OakBringDexesToDesk::
+	walk_up
+	walk_left
+	walk_in_place_faster_up
+	delay_16
+	delay_4
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakBringDexesToDeskSouth::
+	walk_left
+	walk_left
+	walk_up
+	delay_16
+	delay_4
+	step_end
+
+PalletTown_ProfessorOaksLab_ChooseStarterScene::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakEnter
+	waitmovement 0
+	removeobject LOCALID_OAKS_LAB_PROF_OAK
+	setobjectxyperm LOCALID_OAKS_LAB_PROF_OAK, 6, 3
+	setobjectmovementtype LOCALID_OAKS_LAB_PROF_OAK, MOVEMENT_TYPE_FACE_DOWN
+	clearflag FLAG_HIDE_OAK_IN_HIS_LAB
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerEnter
+	waitmovement 0
+	applymovement LOCALID_OAKS_LAB_KID_BOY, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	clearflag FLAG_DONT_TRANSITION_MUSIC
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalFedUpWithWaiting
+	closemessage
+	delay 60
+	msgbox PalletTown_ProfessorOaksLab_Text_OakThreeMonsChooseOne
+	closemessage
+	delay 30
+	applymovement LOCALID_OAKS_LAB_KID_GIRL, PalletTown_ProfessorOaksLab_Movement_RivalReact
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalNoFairWhatAboutMe
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox PalletTown_ProfessorOaksLab_Text_OakBePatientRival
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_Movement_OakEnter::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_PlayerEnter::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalReact::
+	walk_in_place_up
+	walk_in_place_up
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_LeaveStarterSceneTrigger::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox PalletTown_ProfessorOaksLab_Text_OakHeyDontGoAwayYet
+	closemessage
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerWalkUp
+	waitmovement 0
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_Movement_PlayerWalkUp::
+	walk_up
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerLeft::
+	lockall
+	setvar VAR_TEMP_2, 1
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerMid::
+	lockall
+	setvar VAR_TEMP_2, 2
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalBattleTriggerRight::
+	lockall
+	setvar VAR_TEMP_2, 3
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalBattle::
+	textcolor NPC_TEXT_COLOR_MALE
+	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
+	applymovement LOCALID_OAKS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalLetsCheckOutMons
+	closemessage
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FaceDown
+	waitmovement 0
+	goto_if_eq VAR_STARTER_MON, 0, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmander
+	goto_if_eq VAR_STARTER_MON, 1, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaur
+	goto_if_eq VAR_STARTER_MON, 2, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtle
+	end
+
+@ The scripts for the rival approaching the player for battle are a bit bloated because
+@ both the player and rival can be in 3 different positions, so theres 9 different approaches
+@ NOTE: Names below refer to the Rival's mon (e.g. for RivalBattleSquirtle, player has Charmander)
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtle::
+	goto_if_eq VAR_TEMP_2, 1, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtleLeft
+	goto_if_eq VAR_TEMP_2, 2, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtleMid
+	goto_if_eq VAR_TEMP_2, 3, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtleRight
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtleLeft::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleLeft
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleLeft_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleSquirtle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtleMid::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleMid
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleMid_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleSquirtle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleSquirtleRight::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleRight
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleRight_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleSquirtle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalBattleSquirtle::
+	trainerbattle_earlyrival TRAINER_RIVAL_OAKS_LAB_SQUIRTLE, RIVAL_BATTLE_TUTORIAL, PalletTown_ProfessorOaksLab_Text_RivalDefeat, PalletTown_ProfessorOaksLab_Text_AshVictory
+	goto PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle
+	end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleLeft::
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleMid::
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleRight::
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmander::
+	goto_if_eq VAR_TEMP_2, 1, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmanderLeft
+	goto_if_eq VAR_TEMP_2, 2, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmanderMid
+	goto_if_eq VAR_TEMP_2, 3, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmanderRight
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmanderLeft::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderLeft
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderLeft_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleCharmander
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmanderMid::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderMid
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderMid_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleCharmander
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleCharmanderRight::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderRight
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderRight_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleCharmander
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalBattleCharmander::
+	trainerbattle_earlyrival TRAINER_RIVAL_OAKS_LAB_CHARMANDER, RIVAL_BATTLE_TUTORIAL, PalletTown_ProfessorOaksLab_Text_RivalDefeat, PalletTown_ProfessorOaksLab_Text_AshVictory
+	goto PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle
+	end
+
+PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderLeft::
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderMid::
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderRight::
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaur::
+	goto_if_eq VAR_TEMP_2, 1, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaurLeft
+	goto_if_eq VAR_TEMP_2, 2, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaurMid
+	goto_if_eq VAR_TEMP_2, 3, PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaurRight
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaurLeft::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurLeft
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurLeft_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleBulbasaur
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaurMid::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurMid
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurMid_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleBulbasaur
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalApproachForBattleBulbasaurRight::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurRight
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurRight_Pikachu
+	waitmovement 0
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalBattleBulbasaur
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalBattleBulbasaur::
+	trainerbattle_earlyrival TRAINER_RIVAL_OAKS_LAB_BULBASAUR, RIVAL_BATTLE_TUTORIAL, PalletTown_ProfessorOaksLab_Text_RivalDefeat, PalletTown_ProfessorOaksLab_Text_AshVictory
+	goto PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle
+	end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurLeft::
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurMid::
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurRight::
+	walk_left
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_EndRivalBattle::
+	special HealPlayerParty
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalGoToughenMyMon
+	closemessage
+	playbgm MUS_RG_RIVAL_EXIT, 0
+	call_if_eq VAR_TEMP_2, 1, PalletTown_ProfessorOaksLab_EventScript_RivalExitAfterBattleLeft
+	call_if_eq VAR_TEMP_2, 2, PalletTown_ProfessorOaksLab_EventScript_RivalExitAfterBattleMid
+	call_if_eq VAR_TEMP_2, 3, PalletTown_ProfessorOaksLab_EventScript_RivalExitAfterBattleRight
+	removeobject LOCALID_OAKS_LAB_RIVAL
+	removeobject LOCALID_OAKS_LAB_PIKACHU
+	playse SE_EXIT
+	fadedefaultbgm
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6
+	setflag FLAG_BEAT_RIVAL_IN_OAKS_LAB
+	@ Age of Legends test 121: no OAK's PARCEL errand and no Viridian old man.
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 2
+	setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 1
+	setvar VAR_MAP_SCENE_ROUTE22, 1
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalExitAfterBattleLeft::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleLeft
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleLeft_Pikachu
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerWatchRivalExitAfterBattle
+	waitmovement LOCALID_OAKS_LAB_RIVAL
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_RivalExitAfterBattleMid::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleMid
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleMid_Pikachu
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerWatchRivalExitAfterBattle
+	waitmovement LOCALID_OAKS_LAB_RIVAL
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_RivalExitAfterBattleRight::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleRight
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleRight_Pikachu
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerWatchRivalExitAfterBattleRight
+	waitmovement LOCALID_OAKS_LAB_RIVAL
+	return
+
+PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleLeft::
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	delay_8
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleRight::
+	walk_left
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	delay_8
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleMid::
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_down
+	walk_down
+	delay_8
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_PlayerWatchRivalExitAfterBattle::
+	delay_16
+	delay_8
+	walk_in_place_faster_right
+	delay_16
+	walk_in_place_faster_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_PlayerWatchRivalExitAfterBattleRight::
+	delay_16
+	delay_8
+	walk_in_place_faster_left
+	delay_16
+	walk_in_place_faster_down
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_Rival::
+	lock
+	faceplayer
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_RivalWaitingForStarter
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalGrampsIsntAround
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalWaitingForStarter::
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalGoChoosePlayer
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter::
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalMyMonLooksTougher
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ProfOak::
+	lock
+	faceplayer
+	goto_if_set FLAG_AOL_OAK_CHAMPION_TALK, AoL_EventScript_OakDexReward
+	goto_if_set SHOWED_OAK_COMPLETE_DEX, PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
+	goto_if_set FLAG_KANTO_GAME_CLEAR, PalletTown_ProfessorOaksLab_EventScript_TryStartNationalDexScene
+	goto_if_eq VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6, PalletTown_ProfessorOaksLab_EventScript_RatePokedexOrTryGiveBalls
+	goto_if_ge VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 1, PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_OakCanReachNextTownWithMon
+	msgbox PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex::
+	msgbox PokedexRating_Text_ThankYouMadeDreamReality
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_OakCanReachNextTownWithMon::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWithMon
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ReceiveDexScene::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_OBTAIN_TMHM
+	message PalletTown_ProfessorOaksLab_Text_DeliveredOaksParcel
+	waitmessage
+	waitfanfare
+	call EventScript_RestorePrevTextColor
+	removeitem ITEM_OAKS_PARCEL
+	msgbox PalletTown_ProfessorOaksLab_Text_OakCustomBallIOrdered
+	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalGramps
+	closemessage
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalEnterNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalEnterSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalEnterEastWest
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalEnterEastWest
+	fadedefaultbgm
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalWhatDidYouCallMeFor
+	closemessage
+	delay 30
+	playse SE_PIN
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_Delay48
+	waitmovement 0
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalEast
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalWest
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalNorth
+	msgbox PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo
+	closemessage
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskEast
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskWest
+	msgbox PalletTown_ProfessorOaksLab_Text_OakPokedexOnDesk
+	closemessage
+	delay 40
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTakeTheseWithYou
+	closemessage
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	removeobject LOCALID_POKEDEX_1
+	delay 10
+	removeobject LOCALID_POKEDEX_2
+	delay 25
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverEast
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverWest
+	delay 10
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	message PalletTown_ProfessorOaksLab_Text_ReceivedPokedexFromOak
+	waitmessage
+	waitfanfare
+	call EventScript_RestorePrevTextColor
+	setflag FLAG_SYS_POKEDEX_GET
+	special SetUnlockedPokedexFlags
+	setvar VAR_MAP_SCENE_POKEMON_CENTER_TEALA, 1
+	msgbox PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls, ITEM_POKE_BALL, 5
+	msgbox PalletTown_ProfessorOaksLab_Text_OakExplainCatching
+	famechecker FAMECHECKER_OAK, 1
+	msgbox PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalFacePlayerNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalFacePlayerSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalFacePlayerEastWest
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalFacePlayerEastWest
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap
+	closemessage
+	playbgm MUS_RG_RIVAL_EXIT, 0
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_RivalExitNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_RivalExit
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_RivalExit
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_RivalExit
+	removeobject LOCALID_OAKS_LAB_RIVAL
+	removeobject LOCALID_OAKS_LAB_PIKACHU
+	fadedefaultbgm
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_MART, 2
+	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_OLD_MAN, 1
+	setvar VAR_MAP_SCENE_PALLET_TOWN_RIVALS_HOUSE, 1
+	setvar VAR_MAP_SCENE_ROUTE22, 1
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverNorth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesOver
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverSouth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesOverSouth
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverEast::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesOver
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_PlayerFaceOakForDexEast
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakBringDexesOverWest::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakBringDexesOver
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_Movement_PlayerFaceOakForDexEast::
+	delay_16
+	delay_8
+	walk_in_place_faster_right
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakBringDexesOver::
+	walk_right
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakBringDexesOverSouth::
+	walk_down
+	walk_right
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskNorth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakWalkToDesk
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskSouth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakWalkToDeskSouth
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDesk
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDesk
+	waitmovement LOCALID_OAKS_LAB_PROF_OAK
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskEast::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakWalkToDesk
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDeskEast
+	waitmovement LOCALID_OAKS_LAB_PROF_OAK
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakWalkToDeskWest::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakWalkToDesk
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDeskEast::
+	delay_16
+	delay_8
+	walk_in_place_faster_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_WatchOakWalkToDesk::
+	delay_16
+	delay_8
+	walk_in_place_faster_left
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakWalkToDesk::
+	walk_up
+	walk_left
+	delay_16
+	walk_in_place_faster_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakWalkToDeskSouth::
+	walk_left
+	walk_left
+	walk_up
+	delay_16
+	walk_in_place_faster_right
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_RatePokedexOrTryGiveBalls::
+	setvar VAR_0x8004, 0
+	specialvar VAR_RESULT, GetFrlgPokedexCount
+	copyvar VAR_0x8008, VAR_0x8005
+	copyvar VAR_0x8009, VAR_0x8006
+	buffernumberstring STR_VAR_1, VAR_0x8008
+	buffernumberstring STR_VAR_2, VAR_0x8009
+	goto_if_eq VAR_0x8009, 1, PalletTown_ProfessorOaksLab_EventScript_CheckIfPlayerNeedsBalls  @ Player only has starter
+	goto PalletTown_ProfessorOaksLab_EventScript_RatePokedex
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RatePokedex::
+	call PokedexRating_EventScript_RateInPerson
+	goto_if_set FLAG_OAK_SAW_DEX_COMPLETION, PalletTown_ProfessorOaksLab_EventScript_DexCompleted
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_DexCompleted::
+	closemessage
+	delay 40
+	message PokedexRating_Text_Wroooaaarrr
+	waitmessage
+	call_if_eq VAR_FACING, DIR_NORTH, PalletTown_ProfessorOaksLab_EventScript_OakExcitedNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, PalletTown_ProfessorOaksLab_EventScript_OakExcitedSouth
+	call_if_eq VAR_FACING, DIR_EAST, PalletTown_ProfessorOaksLab_EventScript_OakExcitedEast
+	call_if_eq VAR_FACING, DIR_WEST, PalletTown_ProfessorOaksLab_EventScript_OakExcitedWest
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FacePlayer
+	waitmovement 0
+	closemessage
+	delay 70
+	msgbox PokedexRating_Text_ThankYouMadeDreamReality
+	setflag SHOWED_OAK_COMPLETE_DEX
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_OakExcitedNorth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakExcitedNorth
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakExcitedSouth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakExcitedSouth
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakExcitedEast::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakExcitedEast
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_OakExcitedWest::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, PalletTown_ProfessorOaksLab_Movement_OakExcitedWest
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_Movement_OakExcitedNorth::
+	walk_in_place_down
+	walk_in_place_fast_down
+	walk_in_place_down
+	walk_in_place_down
+	walk_in_place_fast_down
+	walk_in_place_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakExcitedSouth::
+	walk_in_place_up
+	walk_in_place_fast_up
+	walk_in_place_up
+	walk_in_place_up
+	walk_in_place_fast_up
+	walk_in_place_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakExcitedEast::
+	walk_in_place_left
+	walk_in_place_fast_left
+	walk_in_place_left
+	walk_in_place_left
+	walk_in_place_fast_left
+	walk_in_place_left
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_OakExcitedWest::
+	walk_in_place_right
+	walk_in_place_fast_right
+	walk_in_place_right
+	walk_in_place_right
+	walk_in_place_fast_right
+	walk_in_place_right
+	step_end
+
+@ Unused
+@ Unused
+PalletTown_ProfessorOaksLab_EventScript_TryStartNationalDexScene::
+	call PokedexRating_EventScript_RateInPerson
+	closemessage
+	goto_if_lt VAR_0x8009, 60, PalletTown_ProfessorOaksLab_EventScript_DontStartNationalDexScene
+	goto_if_unset FLAG_WORLD_MAP_ONE_ISLAND, PalletTown_ProfessorOaksLab_EventScript_DontStartNationalDexScene
+	delay 30
+	msgbox PalletTown_ProfessorOaksLab_Text_OakFavorToAskYouPlayer
+	goto PalletTown_ProfessorOaksLab_EventScript_NationalDexScene
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_DontStartNationalDexScene::
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_CheckIfPlayerNeedsBalls::
+	goto_if_set FLAG_OAK_SKIP_22_RIVAL_CHECK, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
+	goto_if_set FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL, PalletTown_ProfessorOaksLab_EventScript_PlayerAlreadyGotBalls
+	checkitem ITEM_POKE_BALL
+	goto_if_eq VAR_RESULT, FALSE, PalletTown_ProfessorOaksLab_EventScript_PlayerOutOfBalls
+	goto PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_PlayerOutOfBalls::
+	goto_if_ge VAR_MAP_SCENE_ROUTE22, 2, PalletTown_ProfessorOaksLab_EventScript_GivePlayerMoreBalls
+	goto PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_GivePlayerMoreBalls::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakAddedNothingToPokedex
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls, ITEM_POKE_BALL, 5
+	setflag FLAG_GOT_POKEBALLS_FROM_OAK_AFTER_22_RIVAL
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakMonsAroundWorldWait
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_PlayerAlreadyGotBalls::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakComeSeeMeSometime
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalEnterNorth::
+	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 5, 10
+	addobject LOCALID_OAKS_LAB_RIVAL
+	setobjectxyperm LOCALID_OAKS_LAB_PIKACHU, 5, 10
+	addobject LOCALID_OAKS_LAB_PIKACHU
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchRivalEnterNorth
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalEnter
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalEnter_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalEnterEastWest::
+	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 6, 10
+	addobject LOCALID_OAKS_LAB_RIVAL
+	setobjectxyperm LOCALID_OAKS_LAB_PIKACHU, 6, 10
+	addobject LOCALID_OAKS_LAB_PIKACHU
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchRivalEnterEastWest
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalEnter
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalEnter_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalEnterSouth::
+	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 6, 10
+	addobject LOCALID_OAKS_LAB_RIVAL
+	setobjectxyperm LOCALID_OAKS_LAB_PIKACHU, 6, 10
+	addobject LOCALID_OAKS_LAB_PIKACHU
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalEnter
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalEnter_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalSouth::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FacePlayer
+	waitmovement 0
+	delay 15
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalWest::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FacePlayer
+	waitmovement 0
+	delay 15
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalEast::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FacePlayer
+	waitmovement 0
+	delay 15
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalFacePlayerNorth::
+	applymovement LOCALID_OAKS_LAB_RIVAL, Common_Movement_FacePlayer
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalFacePlayerSouth::
+	applymovement LOCALID_OAKS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneRivalFacePlayerEastWest::
+	applymovement LOCALID_OAKS_LAB_RIVAL, Common_Movement_FacePlayer
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_RivalExitNorth::
+	applymovement LOCALID_PLAYER, PalletTown_ProfessorOaksLab_Movement_WatchRivalEnterEastWest
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalExit
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalExit_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_RivalExit::
+	applymovement LOCALID_OAKS_LAB_RIVAL, PalletTown_ProfessorOaksLab_Movement_RivalExit
+	applymovement LOCALID_OAKS_LAB_PIKACHU, PalletTown_ProfessorOaksLab_Movement_RivalExit_Pikachu
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DexSceneOakFacePlayerAndRivalNorth::
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+PalletTown_ProfessorOaksLab_Movement_WatchRivalEnterEastWest::
+	delay_4
+	walk_in_place_faster_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_WatchRivalEnterNorth::
+	walk_in_place_faster_down
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_8
+	walk_in_place_faster_left
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalEnter::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalExit::
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_EventScript_BulbasaurBall::
+	lock
+	faceplayer
+	setvar PLAYER_STARTER_NUM, 0
+	setvar PLAYER_STARTER_SPECIES, SPECIES_BULBASAUR
+	setvar RIVAL_STARTER_SPECIES, SPECIES_CHARMANDER
+	setvar RIVAL_STARTER_ID, LOCALID_CHARMANDER_BALL
+	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
+	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice::
+	applymovement LOCALID_OAKS_LAB_PROF_OAK, Common_Movement_FaceRight
+	waitmovement 0
+	showmonpic PLAYER_STARTER_SPECIES, 10, 3
+	textcolor NPC_TEXT_COLOR_MALE
+	goto_if_eq PLAYER_STARTER_NUM, 0, PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur
+	goto_if_eq PLAYER_STARTER_NUM, 1, PalletTown_ProfessorOaksLab_EventScript_ConfirmSquirtle
+	goto_if_eq PLAYER_STARTER_NUM, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmCharmander
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ConfirmBulbasaur::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PalletTown_ProfessorOaksLab_EventScript_ChoseStarter
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ConfirmSquirtle::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PalletTown_ProfessorOaksLab_EventScript_ChoseStarter
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ConfirmCharmander::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, PalletTown_ProfessorOaksLab_EventScript_ChoseStarter
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_DeclinedStarter::
+	hidemonpic
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ChoseStarter::
+	hidemonpic
+	removeobject VAR_LAST_TALKED
+	msgbox PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic
+	call EventScript_RestorePrevTextColor
+	setflag FLAG_SYS_POKEMON_GET
+	setflag FLAG_PALLET_LADY_NOT_BLOCKING_SIGN
+	givemon PLAYER_STARTER_SPECIES, 5
+	copyvar VAR_STARTER_MON, PLAYER_STARTER_NUM
+	bufferspeciesname STR_VAR_1, PLAYER_STARTER_SPECIES
+	message PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak
+	waitmessage
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, EventScript_GiveNicknameToStarter
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_RivalPicksStarter
+	end
+
+EventScript_GiveNicknameToStarter::
+	setvar VAR_0x8004, 0
+	call Common_EventScript_NameReceivedPartyMon
+	goto PalletTown_ProfessorOaksLab_EventScript_RivalPicksStarter
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RivalPicksStarter::
+	@ Age of Legends: the two kids take the other two starters and head
+	@ out. Then Ash turns up late, still in his pyjamas, and Oak gives
+	@ him Pikachu. Ash ends up where FireRed's rival stood, so the battle
+	@ and exit movements below still line up.
+	@ Test 109: your POKéDEX and OAK's number come with your first POKéMON.
+	call AoL_EventScript_OakDexAndNumber
+	closemessage
+	goto_if_eq PLAYER_STARTER_NUM, 0, PalletTown_ProfessorOaksLab_EventScript_KidsTakeSquirtleCharmander
+	goto_if_eq PLAYER_STARTER_NUM, 1, PalletTown_ProfessorOaksLab_EventScript_KidsTakeBulbasaurCharmander
+	goto PalletTown_ProfessorOaksLab_EventScript_KidsTakeBulbasaurSquirtle
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KidsTakeSquirtleCharmander::
+	sn_walkto LOCALID_OAKS_LAB_KID_BOY, 9, 5, SN_SPEED_NORMAL
+	waitmovement LOCALID_OAKS_LAB_KID_BOY
+	applymovement LOCALID_OAKS_LAB_KID_BOY, Common_Movement_FaceUp
+	waitmovement 0
+	call PalletTown_ProfessorOaksLab_EventScript_BoyTakesBall
+	removeobject LOCALID_SQUIRTLE_BALL
+	sn_walkto LOCALID_OAKS_LAB_KID_GIRL, 10, 5, SN_SPEED_NORMAL
+	waitmovement LOCALID_OAKS_LAB_KID_GIRL
+	applymovement LOCALID_OAKS_LAB_KID_GIRL, Common_Movement_FaceUp
+	waitmovement 0
+	call PalletTown_ProfessorOaksLab_EventScript_GirlTakesBall
+	removeobject LOCALID_CHARMANDER_BALL
+	call PalletTown_ProfessorOaksLab_EventScript_KidsLeave
+	call PalletTown_ProfessorOaksLab_EventScript_AshEnters
+	setvar VAR_TEMP_5, 10
+	sn_walkto LOCALID_OAKS_LAB_RIVAL, 10, 5, SN_SPEED_FAST
+	goto PalletTown_ProfessorOaksLab_EventScript_AshGetsPikachu
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KidsTakeBulbasaurCharmander::
+	sn_walkto LOCALID_OAKS_LAB_KID_BOY, 8, 5, SN_SPEED_NORMAL
+	waitmovement LOCALID_OAKS_LAB_KID_BOY
+	applymovement LOCALID_OAKS_LAB_KID_BOY, Common_Movement_FaceUp
+	waitmovement 0
+	call PalletTown_ProfessorOaksLab_EventScript_BoyTakesBall
+	removeobject LOCALID_BULBASAUR_BALL
+	sn_walkto LOCALID_OAKS_LAB_KID_GIRL, 10, 5, SN_SPEED_NORMAL
+	waitmovement LOCALID_OAKS_LAB_KID_GIRL
+	applymovement LOCALID_OAKS_LAB_KID_GIRL, Common_Movement_FaceUp
+	waitmovement 0
+	call PalletTown_ProfessorOaksLab_EventScript_GirlTakesBall
+	removeobject LOCALID_CHARMANDER_BALL
+	call PalletTown_ProfessorOaksLab_EventScript_KidsLeave
+	call PalletTown_ProfessorOaksLab_EventScript_AshEnters
+	setvar VAR_TEMP_5, 8
+	sn_walkto LOCALID_OAKS_LAB_RIVAL, 8, 5, SN_SPEED_FAST
+	goto PalletTown_ProfessorOaksLab_EventScript_AshGetsPikachu
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KidsTakeBulbasaurSquirtle::
+	sn_walkto LOCALID_OAKS_LAB_KID_BOY, 8, 5, SN_SPEED_NORMAL
+	waitmovement LOCALID_OAKS_LAB_KID_BOY
+	applymovement LOCALID_OAKS_LAB_KID_BOY, Common_Movement_FaceUp
+	waitmovement 0
+	call PalletTown_ProfessorOaksLab_EventScript_BoyTakesBall
+	removeobject LOCALID_BULBASAUR_BALL
+	sn_walkto LOCALID_OAKS_LAB_KID_GIRL, 9, 5, SN_SPEED_NORMAL
+	waitmovement LOCALID_OAKS_LAB_KID_GIRL
+	applymovement LOCALID_OAKS_LAB_KID_GIRL, Common_Movement_FaceUp
+	waitmovement 0
+	call PalletTown_ProfessorOaksLab_EventScript_GirlTakesBall
+	removeobject LOCALID_SQUIRTLE_BALL
+	call PalletTown_ProfessorOaksLab_EventScript_KidsLeave
+	call PalletTown_ProfessorOaksLab_EventScript_AshEnters
+	setvar VAR_TEMP_5, 9
+	sn_walkto LOCALID_OAKS_LAB_RIVAL, 9, 5, SN_SPEED_FAST
+	goto PalletTown_ProfessorOaksLab_EventScript_AshGetsPikachu
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_BoyTakesBall::
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox PalletTown_ProfessorOaksLab_Text_BoyTakesBall
+	closemessage
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_GirlTakesBall::
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox PalletTown_ProfessorOaksLab_Text_GirlTakesBall
+	closemessage
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_KidsLeave::
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox PalletTown_ProfessorOaksLab_Text_KidsThanks
+	closemessage
+	sn_walkto LOCALID_OAKS_LAB_KID_BOY, 6, 11, SN_SPEED_NORMAL, 0, 0, 0
+	waitmovement LOCALID_OAKS_LAB_KID_BOY
+	removeobject LOCALID_OAKS_LAB_KID_BOY
+	sn_walkto LOCALID_OAKS_LAB_KID_GIRL, 6, 11, SN_SPEED_NORMAL, 0, 0, 1
+	waitmovement LOCALID_OAKS_LAB_KID_GIRL
+	removeobject LOCALID_OAKS_LAB_KID_GIRL
+	playse SE_EXIT
+	delay 30
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_AshEnters::
+	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 6, 11
+	addobject LOCALID_OAKS_LAB_RIVAL
+	playse SE_EXIT
+	playbgm MUS_RG_ENCOUNTER_RIVAL, 0
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox PalletTown_ProfessorOaksLab_Text_AshWaitForMe
+	closemessage
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_AshGetsPikachu::
+	waitmovement LOCALID_OAKS_LAB_RIVAL
+	applymovement LOCALID_OAKS_LAB_RIVAL, Common_Movement_FaceUp
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox PalletTown_ProfessorOaksLab_Text_RivalIllTakeThisOneThen
+	closemessage
+	@ the author: OAK walks over to ASH and lets PIKACHU out of a POKé BALL to present it
+	copyvar VAR_0x8008, VAR_TEMP_5
+	setvar VAR_0x8009, 7
+	sn_walkto_vars LOCALID_OAKS_LAB_PROF_OAK, SN_SPEED_NORMAL, DIR_NORTH
+	waitmovement LOCALID_OAKS_LAB_PROF_OAK
+	applymovement LOCALID_OAKS_LAB_RIVAL, Common_Movement_FaceDown
+	waitmovement 0
+	@ (design note) for the hand-over
+	msgbox AoL_Text_LabOakAboutLastMon
+	closemessage
+	delay 20
+	@ PIKACHU is out of its ball and at ASH's heels from the moment he gets it
+	setobjectxyperm LOCALID_OAKS_LAB_PIKACHU, 5, 6
+	addobject LOCALID_OAKS_LAB_PIKACHU
+	setobjectxy LOCALID_OAKS_LAB_PIKACHU, VAR_TEMP_5, 6
+	playse SE_BALL_OPEN
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	applymovement LOCALID_OAKS_LAB_PIKACHU, Common_Movement_FaceUp
+	waitmovement 0
+	waitmoncry
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox AoL_Text_LabOakThisPikachu
+	closemessage
+	applymovement LOCALID_OAKS_LAB_PIKACHU, Common_Movement_FaceDown
+	waitmovement 0
+	delay 20
+	msgbox AoL_Text_LabAshMeetsPikachu
+	closemessage
+	applymovement LOCALID_OAKS_LAB_PIKACHU, Common_Movement_FaceUp
+	waitmovement 0
+	playmoncry SPECIES_PIKACHU, CRY_MODE_NORMAL
+	msgbox AoL_Text_LabPikachuWarmsUp
+	waitmoncry
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	bufferspeciesname STR_VAR_1, SPECIES_PIKACHU
+	message PalletTown_ProfessorOaksLab_Text_RivalReceivedMonFromOak
+	waitmessage
+	playfanfare MUS_RG_OBTAIN_KEY_ITEM
+	waitfanfare
+	closemessage
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox AoL_Text_LabOakLookAfterIt
+	msgbox AoL_Text_LabOakAshDex
+	closemessage
+	sn_walkto LOCALID_OAKS_LAB_PROF_OAK, 6, 3, SN_SPEED_NORMAL, DIR_SOUTH
+	waitmovement LOCALID_OAKS_LAB_PROF_OAK
+	fadedefaultbgm
+	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3
+	call_if_set FLAG_OPENED_START_MENU, PalletTown_ProfessorOaksLab_EventScript_ReadyEndSignLadyScene
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KidBoy::
+	lock
+	faceplayer
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox PalletTown_ProfessorOaksLab_Text_KidBoyWaiting
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_KidGirl::
+	lock
+	faceplayer
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox PalletTown_ProfessorOaksLab_Text_KidGirlWaiting
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_ReadyEndSignLadyScene::
+	setvar VAR_MAP_SCENE_PALLET_TOWN_SIGN_LADY, 1
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_SquirtleBall::
+	lock
+	faceplayer
+	setvar PLAYER_STARTER_NUM, 1
+	setvar PLAYER_STARTER_SPECIES, SPECIES_SQUIRTLE
+	setvar RIVAL_STARTER_SPECIES, SPECIES_BULBASAUR
+	setvar RIVAL_STARTER_ID, LOCALID_BULBASAUR_BALL
+	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
+	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_CharmanderBall::
+	lock
+	faceplayer
+	setvar PLAYER_STARTER_NUM, 2
+	setvar PLAYER_STARTER_SPECIES, SPECIES_CHARMANDER
+	setvar RIVAL_STARTER_SPECIES, SPECIES_SQUIRTLE
+	setvar RIVAL_STARTER_ID, LOCALID_SQUIRTLE_BALL
+	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_LastPokeBall
+	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 2, PalletTown_ProfessorOaksLab_EventScript_ConfirmStarterChoice
+	msgbox PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_LastPokeBall::
+	msgbox PalletTown_ProfessorOaksLab_Text_OaksLastMon
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_Aide1::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_GAME_CLEAR, PalletTown_ProfessorOaksLab_EventScript_Aide1GameClear
+	msgbox PalletTown_ProfessorOaksLab_Text_StudyAsOaksAide
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_Aide1GameClear::
+	famechecker FAMECHECKER_OAK, 5
+	msgbox PalletTown_ProfessorOaksLab_Text_OakIsGoingToHaveRadioShow
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_Aide2::
+	lock
+	faceplayer
+	goto_if_set FLAG_KANTO_GAME_CLEAR, PalletTown_ProfessorOaksLab_EventScript_Aide2GameClear
+	msgbox PalletTown_ProfessorOaksLab_Text_StudyAsOaksAide
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_Aide2GameClear::
+	famechecker FAMECHECKER_DAISY, 0
+	msgbox PalletTown_ProfessorOaksLab_Text_DaisyWillGroomMons
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_Aide3::
+	lock
+	faceplayer
+	famechecker FAMECHECKER_OAK, 2
+	msgbox PalletTown_ProfessorOaksLab_Text_OakIsAuthorityOnMons
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_Pokedex::
+	msgbox PalletTown_ProfessorOaksLab_Text_BlankEncyclopedia, MSGBOX_NPC
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_LeftSign::
+	msgbox PalletTown_ProfessorOaksLab_Text_PressStartToOpenMenu, MSGBOX_SIGN
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RightSign::
+	lockall
+	goto_if_ge VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 6, PalletTown_ProfessorOaksLab_EventScript_RightSignAlt
+	msgbox PalletTown_ProfessorOaksLab_Text_SaveOptionInMenu
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RightSignAlt::
+	msgbox PalletTown_ProfessorOaksLab_Text_AllMonTypesHaveStrongAndWeakPoints
+	releaseall
+	end
+
+PalletTown_ProfessorOaksLab_Text_RivalGrampsIsntAround::
+	.string "Ash: Huh? Oh, it's just {PLAYER}.\n"
+	.string "The Professor isn't around.$"
+
+PalletTown_ProfessorOaksLab_Text_RivalFedUpWithWaiting::
+	.string "Boy: Prof. Oak! {PLAYER}'s here!\n"
+	.string "Can we start now?$"
+
+PalletTown_ProfessorOaksLab_Text_RivalNoFairWhatAboutMe::
+	.string "Girl: Hey! No fair!\n"
+	.string "What about us?$"
+
+PalletTown_ProfessorOaksLab_Text_RivalGoChoosePlayer::
+	.string "Ash: Go ahead, {PLAYER}!\n"
+	.string "You pick first!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalIllTakeThisOneThen::
+	.string "Ash: Professor Oak! I'm so sorry!\n"
+	.string "My alarm clock broke, and...\p"
+	.string "Oak: Ash! You're still in your\n"
+	.string "pyjamas!\p"
+	.string "I'm afraid all three Pokémon\n"
+	.string "have already been taken.\p"
+	.string "Ash: What?! But I've been waiting\n"
+	.string "my whole life for this!\p"
+	.string "Oak: Well... there is one more.\n"
+	.string "It's a little stubborn, though...$"
+
+AoL_Text_LabOakAboutLastMon::
+	.string "Oak: I only caught this one a\n"
+	.string "few days ago, Ash.\p"
+	.string "It hasn't warmed to anyone yet.\n"
+	.string "Not even me.\p"
+	.string "Ash: I don't care! I'll take it!\p"
+	.string "Oak: Hm. Very well.\n"
+	.string "Come on out!$"
+
+AoL_Text_LabOakThisPikachu::
+	.string "Oak: This Pikachu!\p"
+	.string "Ash: Whoa... It's amazing!\n"
+	.string "Hey there, Pikachu!\p"
+	.string "Pikachu: ...Pika.$"
+
+AoL_Text_LabAshMeetsPikachu::
+	.string "Oak: You see? It turns its back\n"
+	.string "on everyone.\p"
+	.string "It hates being inside its\n"
+	.string "Poké Ball, too.\p"
+	.string "Ash: Then it doesn't have to go\n"
+	.string "in one. Ever.\p"
+	.string "I'm Ash, from Pallet Town.\n"
+	.string "I'm going to be a Pokémon Master!\p"
+	.string "And I want you with me the whole\n"
+	.string "way. What do you say?$"
+
+AoL_Text_LabPikachuWarmsUp::
+	.string "Pikachu: ...Pika? Pikachu!\p"
+	.string "Oak: Well, I never...\n"
+	.string "It's listening to you, Ash.$"
+
+AoL_Text_LabOakAshDex::
+	.string "Oak: Oh, and Ash. You'll need one\n"
+	.string "of these too. Your own Pokédex.\p"
+	.string "Ash: Whoa! Thanks, Professor!$"
+
+AoL_Text_LabOakLookAfterIt::
+	.string "Oak: Trust takes time. Earn it,\n"
+	.string "and it will never leave your side.\p"
+	.string "Look after each other, you two.\p"
+	.string "Ash: We will! Right, Pikachu?$"
+
+PalletTown_ProfessorOaksLab_Text_RivalReceivedMonFromOak::
+	.string "Ash received the {STR_VAR_1}\n"
+	.string "from Prof. Oak!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalMyMonLooksTougher::
+	.string "Ash: Pikachu and me are gonna be\n"
+	.string "the greatest team ever!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalLetsCheckOutMons::
+	.string "Ash: Wait, {PLAYER}!\n"
+	.string "Let's check out our Pokémon!\p"
+	.string "Come on, I'll take you on!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalDefeat::
+	.string "Ash: Pikachu!\n"
+	.string "Why won't you listen?!$"
+
+@ Also used for early Route 22 battle
+PalletTown_ProfessorOaksLab_Text_BoyTakesBall::
+	.string "Boy: Then I'll take this one!$"
+
+PalletTown_ProfessorOaksLab_Text_GirlTakesBall::
+	.string "Girl: And this one's mine!$"
+
+PalletTown_ProfessorOaksLab_Text_KidsThanks::
+	.string "Boy: Thanks, Professor!\n"
+	.string "Come on, let's go!$"
+
+PalletTown_ProfessorOaksLab_Text_AshWaitForMe::
+	.string "Ash: Professor Oak!\n"
+	.string "Wait for me!$"
+
+PalletTown_ProfessorOaksLab_Text_AshVictory::
+	.string "Ash: Yeah! We did it, Pikachu!$"
+
+PalletTown_ProfessorOaksLab_Text_KidBoyWaiting::
+	.string "Boy: Prof. Oak said he'd give us our\n"
+	.string "first Pokémon today!$"
+
+PalletTown_ProfessorOaksLab_Text_KidGirlWaiting::
+	.string "Girl: I hope I get a cute one!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalGoToughenMyMon::
+	.string "Ash: Aww... Pikachu wouldn't\n"
+	.string "listen to me at all!\p"
+	.string "That's okay! We'll be best friends\n"
+	.string "in no time. Right, Pikachu?\p"
+	.string "{PLAYER}! Professor!\n"
+	.string "See you later!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalGramps::
+	.string "Ash: Professor!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalWhatDidYouCallMeFor::
+	.string "Ash: I almost forgot!\n"
+	.string "What did you call me for?$"
+
+PalletTown_ProfessorOaksLab_Text_RivalLeaveItToMeGramps::
+	.string "Ash: All right, Professor!\n"
+	.string "Leave it all to me!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalTellSisNotToGiveYouMap::
+	.string "{PLAYER}, you should ask Daisy\n"
+	.string "next door for a Town Map!\p"
+	.string "I'd get one too, but I'd probably\n"
+	.string "read it upside down. Hahaha!$"
+
+PalletTown_ProfessorOaksLab_Text_OakThreeMonsChooseOne::
+	.string "Oak: Ah, {PLAYER}! There you are!\n"
+	.string "Hmm... All here? Nearly.\p"
+	.string "Never mind! Here, {PLAYER}.\p"
+	.string "There are three Pokémon here.\p"
+	.string "Haha!\p"
+	.string "The Pokémon are held inside\n"
+	.string "these Poké Balls.\p"
+	.string "When I was young, I was a serious\n"
+	.string "Pokémon Trainer.\p"
+	.string "But now, in my old age, I have\n"
+	.string "only these three left.\p"
+	.string "{PLAYER}, you can choose first.\n"
+	.string "Go on, choose!$"
+
+PalletTown_ProfessorOaksLab_Text_OakBePatientRival::
+	.string "Oak: Be patient, you two!\n"
+	.string "You'll each get one, too!$"
+
+PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose::
+	.string "Oak: Now, {PLAYER}.\p"
+	.string "Inside those three Poké Balls are\n"
+	.string "Pokémon.\p"
+	.string "Which one will you choose for\n"
+	.string "yourself?$"
+
+PalletTown_ProfessorOaksLab_Text_OakHeyDontGoAwayYet::
+	.string "Oak: Hey!\n"
+	.string "Don't go away yet!$"
+
+PalletTown_ProfessorOaksLab_Text_OakChoosingCharmander::
+	.string "Ah! Charmander is your choice.\n"
+	.string "You should raise it patiently.\p"
+	.string "So, {PLAYER}, you're claiming the\n"
+	.string "Fire Pokémon Charmander?$"
+
+PalletTown_ProfessorOaksLab_Text_OakChoosingSquirtle::
+	.string "Hm! Squirtle is your choice.\n"
+	.string "It's one worth raising.\p"
+	.string "So, {PLAYER}, you've decided on the\n"
+	.string "Water Pokémon Squirtle?$"
+
+PalletTown_ProfessorOaksLab_Text_OakChoosingBulbasaur::
+	.string "I see! Bulbasaur is your choice.\n"
+	.string "It's very easy to raise.\p"
+	.string "So, {PLAYER}, you want to go with\n"
+	.string "the Grass Pokémon Bulbasaur?$"
+
+PalletTown_ProfessorOaksLab_Text_OakThisMonIsEnergetic::
+	.string "This Pokémon is really quite\n"
+	.string "energetic!$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedMonFromOak::
+	.string "{PLAYER} received the {STR_VAR_1}\n"
+	.string "from Prof. Oak!$"
+
+PalletTown_ProfessorOaksLab_Text_OakCanReachNextTownWithMon::
+	.string "Oak: If a wild Pokémon appears,\n"
+	.string "your Pokémon can battle it.\p"
+	.string "With it at your side, you should be\n"
+	.string "able to reach the next town.$"
+
+PalletTown_ProfessorOaksLab_Text_OakBattleMonForItToGrow::
+	.string "Oak: {PLAYER}, raise your young\n"
+	.string "Pokémon by making it battle.\p"
+	.string "It has to battle for it to grow.\p"
+	.string "Oh, and Red is waiting outside.\p"
+	.string "Red has already travelled the road\n"
+	.string "you are about to take.\p"
+	.string "Learn from him, but find your\n"
+	.string "own way.$"
+
+PalletTown_ProfessorOaksLab_Text_OakHaveSomethingForMe::
+	.string "Oak: Oh, {PLAYER}!\n"
+	.string "How is my old Pokémon?\p"
+	.string "Well, it seems to be growing more\n"
+	.string "attached to you.\p"
+	.string "You must be talented as a Pokémon\n"
+	.string "Trainer.\p"
+	.string "What's that?\n"
+	.string "You have something for me?$"
+
+PalletTown_ProfessorOaksLab_Text_DeliveredOaksParcel::
+	.string "{PLAYER} delivered Oak's Parcel.$"
+
+PalletTown_ProfessorOaksLab_Text_OakCustomBallIOrdered::
+	.string "Ah! \n"
+	.string "It's the custom Poké Ball!\p"
+	.string "I had it on order.\n"
+	.string "Thank you!$"
+
+PalletTown_ProfessorOaksLab_Text_OakHaveRequestForYouTwo::
+	.string "Oak: Oh, right!\n"
+	.string "I have a request for you two.$"
+
+@ Age of Legends test 109: you got your POKéDEX with your first POKéMON; this one is ASH's.
+PalletTown_ProfessorOaksLab_Text_OakPokedexOnDesk::
+	.string "Ash, you've never had one of these.\n"
+	.string "My invention, the Pokédex!\p"
+	.string "It records data on every Pokémon\n"
+	.string "you see or catch, just like\l"
+	.string "{PLAYER}'s does.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTakeTheseWithYou::
+	.string "Oak: Ash, this one is yours.$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedPokedexFromOak::
+	.string "Ash received the Pokédex\n"
+	.string "from Prof. Oak.$"
+
+PalletTown_ProfessorOaksLab_Text_OakCatchMonsForDataTakeThese::
+	.string "Oak: You can't get detailed data\n"
+	.string "on Pokémon by just seeing them.\p"
+	.string "You must catch them to obtain\n"
+	.string "complete data.\p"
+	.string "So, here are some tools for\n"
+	.string "catching wild Pokémon.$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedFivePokeBalls::
+	.string "{PLAYER} received five Poké Balls.$"
+
+PalletTown_ProfessorOaksLab_Text_OakExplainCatching::
+	.string "When a wild Pokémon appears,\n"
+	.string "it's fair game.\p"
+	.string "Just throw a Poké Ball at it and\n"
+	.string "try to catch it!\p"
+	.string "This won't always work, however.\p"
+	.string "A healthy Pokémon can escape.\n"
+	.string "You have to be lucky!$"
+
+PalletTown_ProfessorOaksLab_Text_OakCompleteMonGuideWasMyDream::
+	.string "To make a complete guide on all\n"
+	.string "the Pokémon in the world…\p"
+	.string "That was my dream!\p"
+	.string "But, I'm too old.\n"
+	.string "I can't get the job done.\p"
+	.string "So, I want you two to fulfill my\n"
+	.string "dream for me.\p"
+	.string "Get moving, you two.\p"
+	.string "This is a great undertaking in\n"
+	.string "Pokémon history!$"
+
+PalletTown_ProfessorOaksLab_Text_OakMonsAroundWorldWait::
+	.string "Pokémon around the world wait for\n"
+	.string "you, {PLAYER}!$"
+
+PalletTown_ProfessorOaksLab_Text_OakAddedNothingToPokedex::
+	.string "Ah, {PLAYER}!\n"
+	.string "How is your Pokédex shaping up?\p"
+	.string "Ash has already caught some\n"
+	.string "Pokémon and added to the data.\p"
+	.string "So, {PLAYER}, let's have a look at\n"
+	.string "your Pokédex.\p"
+	.string "…What's the matter?\n"
+	.string "You've added no new data at all.\p"
+	.string "I'll give you these, so do try a\n"
+	.string "little harder.$"
+
+PalletTown_ProfessorOaksLab_Text_OakComeSeeMeSometime::
+	.string "Oak: Come see me sometime.\p"
+	.string "After all, I want to know how your\n"
+	.string "Pokédex is coming along.$"
+
+PalletTown_ProfessorOaksLab_Text_BlankEncyclopedia::
+	.string "It's like an encyclopedia, but the\n"
+	.string "pages are blank.$"
+
+PalletTown_ProfessorOaksLab_Text_ThoseArePokeBalls::
+	.string "Those are Poké Balls.\n"
+	.string "They contain Pokémon!$"
+
+PalletTown_ProfessorOaksLab_Text_OaksLastMon::
+	.string "That Poké Ball belongs to\n"
+	.string "Prof. Oak.$"
+
+PalletTown_ProfessorOaksLab_Text_PressStartToOpenMenu::
+	.string "Press START to open the MENU!$"
+
+PalletTown_ProfessorOaksLab_Text_SaveOptionInMenu::
+	.string "The SAVE option is on the MENU.\n"
+	.string "Use it regularly.$"
+
+PalletTown_ProfessorOaksLab_Text_AllMonTypesHaveStrongAndWeakPoints::
+	.string "All Pokémon types have strong and\n"
+	.string "weak points against others.$"
+
+PalletTown_ProfessorOaksLab_Text_StudyAsOaksAide::
+	.string "I study Pokémon as Prof. Oak's\n"
+	.string "Aide.$"
+
+PalletTown_ProfessorOaksLab_Text_DaisyWillGroomMons::
+	.string "Hi, {PLAYER}. I bet you've become\n"
+	.string "good friends with your Pokémon.\p"
+	.string "By the way, did you know about\n"
+	.string "Daisy?\p"
+	.string "If you show Daisy your Pokémon,\n"
+	.string "she can tell how much it likes you.\p"
+	.string "Occasionally, she will even groom\n"
+	.string "a Pokémon for you.\p"
+	.string "This is a secret, so please don't\n"
+	.string "tell anyone.$"
+
+PalletTown_ProfessorOaksLab_Text_OakIsGoingToHaveRadioShow::
+	.string "Prof. Oak is going to have his own\n"
+	.string "radio show soon.\p"
+	.string "The program will be called Prof.\n"
+	.string "Oak's Pokémon Seminar.$"
+
+PalletTown_ProfessorOaksLab_Text_OakIsAuthorityOnMons::
+	.string "Prof. Oak may not look like much,\n"
+	.string "but he's the authority on Pokémon.\p"
+	.string "Many Pokémon Trainers hold him in\n"
+	.string "high regard.$"
+
+PalletTown_ProfessorOaksLab_Text_OakFavorToAskYouPlayer::
+	.string "Ah, now this is excellent!\p"
+	.string "{PLAYER}, I have another important\n"
+	.string "favor to ask of you.\p"
+	.string "I need you to listen closely.$"
+
+PalletTown_ProfessorOaksLab_Text_OakSightingsOfRareMons::
+	.string "Recently, there have been sightings\n"
+	.string "of many rare Pokémon species.\p"
+	.string "I'm talking about Pokémon that\n"
+	.string "have never been seen in Kanto.\p"
+	.string "I would love to go see things for\n"
+	.string "myself, but I'm much too old.\p"
+	.string "Since I can't do it, {PLAYER}, I'd\n"
+	.string "like you to go in my place.$"
+
+PalletTown_ProfessorOaksLab_Text_RivalJustLetMeHandleEverything::
+	.string "Ash: Hey, I heard that!\p"
+	.string "Professor, what about me?\n"
+	.string "I've been catching Pokémon too!\p"
+	.string "Well… I tried to.\n"
+	.string "Pikachu kept scaring them off.\p"
+	.string "But you can count on me!$"
+
+PalletTown_ProfessorOaksLab_Text_OakNeedYourHelpTooNeedToSeePokedexes::
+	.string "Oak: I know, I know.\n"
+	.string "Of course I need your help, too.\p"
+	.string "Now, I need to see both your\n"
+	.string "Pokédexes.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTookBothPokedexUnits::
+	.string "Prof. Oak took both Pokédex\n"
+	.string "units.$"
+
+PalletTown_ProfessorOaksLab_Text_OakNowTheseUnitsCanRecordMoreData::
+	.string "… … …  … … …\p"
+	.string "… … …  … … …\p"
+	.string "…And that's done!\p"
+	.string "Now these units can record data on\n"
+	.string "a lot more Pokémon.$"
+
+PalletTown_ProfessorOaksLab_Text_PlayersPokedexWasUpgraded::
+	.string "{PLAYER}'s Pokédex was upgraded!$"
+
+PalletTown_ProfessorOaksLab_Text_OakMustReallyWorkToFillPokedex::
+	.string "Now, {PLAYER} and Ash!\p"
+	.string "This time, you really must work\n"
+	.string "towards filling your Pokédexes.\p"
+	.string "I urge you to make them the best\n"
+	.string "and the most complete of all time!\p"
+	.string "Truly, this is a monumentally great\n"
+	.string "undertaking in Pokémon history!$"
+
+PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex::
+	.string "Ash: Don't worry, Professor!\n"
+	.string "I'll catch 'em all!\p"
+	.string "And then I'll be a Pokémon\n"
+	.string "Master! Right, Pikachu?\p"
+	.string "{PLAYER}, see you out there!$"
+
+@ Age of Legends: PIKACHU follows ASH in the lab (generated from ASH's own movements)
+PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderLeft_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderMid_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_ApproachForBattleCharmanderRight_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurLeft_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurMid_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleBulbasaurRight_Pikachu::
+	walk_up
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleLeft_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleMid_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalApproachForBattleSquirtleRight_Pikachu::
+	walk_up
+	walk_left
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalEnter_Pikachu::
+	delay_16
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalExit_Pikachu::
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleLeft_Pikachu::
+	walk_down
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleMid_Pikachu::
+	walk_down
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	walk_down
+	step_end
+
+PalletTown_ProfessorOaksLab_Movement_RivalExitAfterBattleRight_Pikachu::
+	walk_down
+	walk_left
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+

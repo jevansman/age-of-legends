@@ -1,0 +1,1087 @@
+=== PARTNER_NONE ===
+Name:
+Class: Pkmn Trainer 1
+Pic: Brendan
+Gender: Male
+Music: Male
+
+=== PARTNER_STEVEN ===
+Name: Steven
+Class: Rival
+Pic: Steven
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Metang
+Brave Nature
+Level: 42
+Shiny: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Def / 6 SpA
+- Light Screen
+- Psychic
+- Reflect
+- Metal Claw
+
+Skarmory
+Impish Nature
+Level: 43
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 6 SpA / 252 SpD
+- Toxic
+- Aerial Ace
+- Protect
+- Steel Wing
+
+Aggron
+Adamant Nature
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 SpA / 6 SpD
+- Thunder
+- Protect
+- Solar Beam
+- Dragon Claw
+
+=== PARTNER_CHERYL ===
+Name: Cheryl
+Class: Pkmn Trainer 1
+Pic: Sinnoh Cheryl
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Chansey
+Level: 20
+- Egg Bomb
+- Refresh
+- Soft-Boiled
+- Pound
+
+=== PARTNER_BARRY_CHIMCHAR ===
+Name: Barry
+Class: Rival
+Pic: Sinnoh Barry
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Staraptor
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Close Combat
+- Aerial Ace
+- Take Down
+- Quick Attack
+
+Heracross
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Close Combat
+- Brick Break
+- Night Slash
+- Aerial Ace
+
+Empoleon
+Level: 44
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Aqua Jet
+- Aerial Ace
+- Metal Claw
+- Swagger
+
+=== PARTNER_BARRY_PIPLUP ===
+Name: Barry
+Class: Rival
+Pic: Sinnoh Barry
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Staraptor
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Close Combat
+- Aerial Ace
+- Take Down
+- Quick Attack
+
+Heracross
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Close Combat
+- Brick Break
+- Night Slash
+- Aerial Ace
+
+Torterra
+Level: 44
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Giga Drain
+- Bite
+- Leech Seed
+- Synthesis
+
+=== PARTNER_BARRY_TURTWIG ===
+Name: Barry
+Class: Rival
+Pic: Sinnoh Barry
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Staraptor
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Close Combat
+- Aerial Ace
+- Take Down
+- Quick Attack
+
+Heracross
+Level: 42
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Close Combat
+- Brick Break
+- Night Slash
+- Aerial Ace
+
+Infernape
+Level: 44
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Close Combat
+- Punishment
+- Flame Wheel
+- Will O Wisp
+
+=== PARTNER_RILEY ===
+Name: Riley
+Class: Pkmn Trainer 1
+Pic: Sinnoh Riley
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Lucario
+Level: 41
+IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
+- Metal Claw
+- Force Palm
+- Quick Attack
+- Bone Rush
+
+=== PARTNER_BUCK ===
+Name: Buck
+Class: Pkmn Trainer 1
+Pic: Sinnoh Buck
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CLAYDOL
+Level: 63
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_PSYCHIC
+- MOVE_ANCIENT_POWER
+- MOVE_LIGHT_SCREEN
+- MOVE_REFLECT
+
+
+
+=== PARTNER_MIRA ===
+Name: Mira
+Class: Pkmn Trainer 1
+Pic: Sinnoh Mira
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_KADABRA
+Level: 26
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_CONFUSION
+- MOVE_SHOCK_WAVE
+- MOVE_FLASH
+- MOVE_KINESIS
+
+
+
+=== PARTNER_MARLEY ===
+Name: Marley
+Class: Pkmn Trainer 1
+Pic: Sinnoh Marley
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+SPECIES_ARCANINE
+Level: 59
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_EXTREME_SPEED
+- MOVE_FIRE_FANG
+- MOVE_HELPING_HAND
+- MOVE_AGILITY
+
+=== PARTNER_DAWN_TURTWIG ===
+Name: Dawn
+Class: Pkmn Trainer 1
+Pic: Sinnoh Dawn
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Pachirisu
+Level: 26
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Spark
+- Quick Attack
+- Charm
+- Sweet Kiss
+
+Buneary
+Level: 26
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Jump Kick
+- Quick Attack
+- Baby-Doll Eyes
+- Endure
+
+Piplup
+Level: 27
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bubble Beam
+- Peck
+- Fury Attack
+- Growl
+
+
+=== PARTNER_DAWN_CHIMCHAR ===
+Name: Dawn
+Class: Pkmn Trainer 1
+Pic: Sinnoh Dawn
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Pachirisu
+Level: 26
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Spark
+- Quick Attack
+- Charm
+- Sweet Kiss
+
+Buneary
+Level: 26
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Jump Kick
+- Quick Attack
+- Baby-Doll Eyes
+- Endure
+
+Piplup
+Level: 27
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bubble Beam
+- Peck
+- Fury Attack
+- Growl
+
+
+=== PARTNER_DAWN_PIPLUP ===
+Name: Dawn
+Class: Pkmn Trainer 1
+Pic: Sinnoh Dawn
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Pachirisu
+Level: 26
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Spark
+- Quick Attack
+- Charm
+- Sweet Kiss
+
+Buneary
+Level: 26
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Jump Kick
+- Quick Attack
+- Baby-Doll Eyes
+- Endure
+
+Piplup
+Level: 27
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bubble Beam
+- Peck
+- Fury Attack
+- Growl
+
+
+=== PARTNER_LUCAS_TURTWIG ===
+Name: Lucas
+Class: Pkmn Trainer 1
+Pic: Sinnoh Lucas
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CLEFAIRY
+Level: 25
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_METRONOME
+- MOVE_GRAVITY
+- MOVE_WAKE_UP_SLAP
+- MOVE_SING
+
+SPECIES_KADABRA
+Level: 25
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_PSYBEAM
+- MOVE_PSYCHO_CUT
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+
+SPECIES_PRINPLUP
+Level: 27
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_BUBBLE_BEAM
+- MOVE_METAL_CLAW
+- MOVE_PECK
+- MOVE_GROWL
+
+
+=== PARTNER_LUCAS_CHIMCHAR ===
+Name: Lucas
+Class: Pkmn Trainer 1
+Pic: Sinnoh Lucas
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CLEFAIRY
+Level: 25
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_METRONOME
+- MOVE_GRAVITY
+- MOVE_WAKE_UP_SLAP
+- MOVE_SING
+
+SPECIES_KADABRA
+Level: 25
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_PSYBEAM
+- MOVE_PSYCHO_CUT
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+
+SPECIES_GROTLE
+Level: 27
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_RAZOR_LEAF
+- MOVE_MEGA_DRAIN
+- MOVE_BITE
+- MOVE_CURSE
+
+
+=== PARTNER_LUCAS_PIPLUP ===
+Name: Lucas
+Class: Pkmn Trainer 1
+Pic: Sinnoh Lucas
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CLEFAIRY
+Level: 25
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_METRONOME
+- MOVE_GRAVITY
+- MOVE_WAKE_UP_SLAP
+- MOVE_SING
+
+SPECIES_KADABRA
+Level: 25
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_PSYBEAM
+- MOVE_PSYCHO_CUT
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+
+SPECIES_MONFERNO
+Level: 27
+IVs: 7 HP / 7 Atk / 7 Def / 7 SpA / 7 SpD / 7 Spe
+- MOVE_FLAME_WHEEL
+- MOVE_MACH_PUNCH
+- MOVE_FURY_SWIPES
+- MOVE_TORMENT
+
+=== PARTNER_DAWN_J_TURTWIG ===
+Name: Dawn
+Class: Pkmn Trainer 1
+Pic: Sinnoh Dawn
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Piplup
+Level: 13
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bubble
+- Pound
+- Growl
+
+Buneary
+Level: 13
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Pound
+- Defense Curl
+- Endure
+
+
+=== PARTNER_DAWN_J_CHIMCHAR ===
+Name: Dawn
+Class: Pkmn Trainer 1
+Pic: Sinnoh Dawn
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Piplup
+Level: 13
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bubble
+- Pound
+- Growl
+
+Buneary
+Level: 13
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Pound
+- Defense Curl
+- Endure
+
+
+=== PARTNER_DAWN_J_PIPLUP ===
+Name: Dawn
+Class: Pkmn Trainer 1
+Pic: Sinnoh Dawn
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Piplup
+Level: 13
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bubble
+- Pound
+- Growl
+
+Buneary
+Level: 13
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Pound
+- Defense Curl
+- Endure
+
+
+=== PARTNER_LUCAS_J_TURTWIG ===
+Name: Lucas
+Class: Pkmn Trainer 1
+Pic: Sinnoh Lucas
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_PIPLUP
+Level: 13
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_BUBBLE
+- MOVE_POUND
+
+
+=== PARTNER_LUCAS_J_CHIMCHAR ===
+Name: Lucas
+Class: Pkmn Trainer 1
+Pic: Sinnoh Lucas
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TURTWIG
+Level: 13
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_ABSORB
+- MOVE_TACKLE
+
+
+=== PARTNER_LUCAS_J_PIPLUP ===
+Name: Lucas
+Class: Pkmn Trainer 1
+Pic: Sinnoh Lucas
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_CHIMCHAR
+Level: 13
+IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+- MOVE_EMBER
+- MOVE_SCRATCH
+
+
+=== PARTNER_AOL_GOLD ===
+Name: Gold
+Class: Pkmn Trainer 1
+Pic: Hg Gold
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TYPHLOSION
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_FLAMETHROWER
+- MOVE_SWIFT
+- MOVE_FOCUS_BLAST
+- MOVE_QUICK_ATTACK
+
+SPECIES_AMBIPOM
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_DOUBLE_HIT
+- MOVE_FAKE_OUT
+- MOVE_AERIAL_ACE
+- MOVE_SHADOW_CLAW
+
+SPECIES_TOGEKISS
+Level: 44
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_AIR_SLASH
+- MOVE_AURA_SPHERE
+- MOVE_ANCIENT_POWER
+- MOVE_SHADOW_BALL
+
+=== PARTNER_AOL_RED_WAR ===
+Name: Red
+Class: Pkmn Trainer 1
+Pic: Red
+Gender: Male
+Music: Male
+AI: Basic Trainer / Smart Mon Choices / HP Aware
+
+/* Test 211: "give them the proper ai evs items but make them substantially less smart and strong as
+   they'll be in the world tornament otherwise these fights will be too easy. Make them not use moves that will hurt your
+   pokemon". 252 EVs (half), plain items (no Choice item, Life Orb or Focus Sash), one of each per Trainer. AI: no knowledge
+   of the foes' sets, no prediction, no mid-battle switching. No move here may hit the ally. */
+/* (design note)
+   gengar or dragonite ... not pikachu though thats ashes ace not reds". Mew leads, so it's in the double battle
+   from the start (it isn't his: it's only on his team for this fight, like Ho-Oh with Gold). Sixth: Gengar (my
+   call: it's his own Gengar from Cerulean Cave). Nothing that hits its partner. */
+Mew @ Leftovers
+Ability: Synchronize
+Timid Nature
+Level: 75
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Aura Sphere
+- Ice Beam
+- Protect
+
+Charizard @ Charcoal
+Ability: Blaze
+Timid Nature
+Level: 76
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Air Slash
+- Dragon Pulse
+- Heat Wave
+
+Zapdos @ Magnet
+Ability: Pressure
+Timid Nature
+Level: 75
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Heat Wave
+- Roost
+- Protect
+
+Articuno @ Never-Melt Ice
+Ability: Pressure
+Modest Nature
+Level: 75
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Hurricane
+- Roost
+- Protect
+
+Moltres @ Sharp Beak
+Ability: Pressure
+Modest Nature
+Level: 75
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Hurricane
+- Roost
+- Protect
+
+Gengar @ Spell Tag
+Ability: Cursed Body
+Timid Nature
+Level: 75
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Shadow Ball
+- Sludge Bomb
+- Focus Blast
+- Protect
+
+=== PARTNER_AOL_BRENDAN_WAR ===
+Name: Brendan
+Class: Pkmn Trainer 1
+Pic: Rs Brendan
+Gender: Male
+Music: Male
+AI: Basic Trainer / Smart Mon Choices / HP Aware
+
+/* Test 211: "give them the proper ai evs items but make them substantially less smart and strong as
+   they'll be in the world tornament otherwise these fights will be too easy. Make them not use moves that will hurt your
+   pokemon". 252 EVs (half), plain items (no Choice item, Life Orb or Focus Sash), one of each per Trainer. AI: no knowledge
+   of the foes' sets, no prediction, no mid-battle switching. No move here may hit the ally. */
+/* Test 101: six, from his World Tournament team (Earthquake swapped out so he never hits you). */
+Sceptile @ Miracle Seed
+Ability: Overgrow
+Jolly Nature
+Level: 75
+EVs: 4 HP / 128 Atk / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Leaf Blade
+- Dragon Claw
+- Rock Slide
+- X-Scissor
+
+Latias @ Twisted Spoon
+Ability: Levitate
+Timid Nature
+Level: 75
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Psychic
+- Thunderbolt
+- Recover
+
+Salamence @ Dragon Fang
+Ability: Intimidate
+Naive Nature
+Level: 75
+EVs: 4 HP / 128 Atk / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Claw
+- Flamethrower
+- Aerial Ace
+- Protect
+
+Regirock @ Hard Stone
+Ability: Clear Body
+Adamant Nature
+Level: 74
+EVs: 128 HP / 124 Atk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Hammer Arm
+- Curse
+- Protect
+
+Regice @ Never-Melt Ice
+Ability: Clear Body
+Modest Nature
+Level: 74
+EVs: 128 HP / 124 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Thunderbolt
+- Focus Blast
+- Protect
+
+Registeel @ Leftovers
+Ability: Clear Body
+Careful Nature
+Level: 74
+EVs: 128 HP / 124 SpD
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Hammer Arm
+- Thunder Wave
+- Protect
+
+=== PARTNER_AOL_STEVEN_SEA ===
+Name: Steven
+Class: Rival
+Pic: Steven
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Skarmory
+Impish Nature
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drill Peck
+- Steel Wing
+- Night Slash
+- Protect
+
+Claydol
+Ability: Levitate
+Modest Nature
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earth Power
+- Psychic
+- Ancient Power
+- Reflect
+
+Aggron
+Adamant Nature
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- Rock Slide
+- Thunder
+- Protect
+
+Cradily
+Ability: Storm Drain
+Calm Nature
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Ancient Power
+- Sludge Bomb
+- Protect
+
+Armaldo
+Adamant Nature
+Level: 58
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- X-Scissor
+- Stone Edge
+- Crush Claw
+- Protect
+
+Metagross
+Adamant Nature
+Level: 59
+Shiny: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Protect
+
+=== PARTNER_AOL_GOLD_WAR ===
+Name: Gold
+Class: Pkmn Trainer 1
+Pic: Hg Gold
+Gender: Male
+Music: Male
+AI: Basic Trainer / Smart Mon Choices / HP Aware
+
+/* Test 211: "give them the proper ai evs items but make them substantially less smart and strong as
+   they'll be in the world tornament otherwise these fights will be too easy. Make them not use moves that will hurt your
+   pokemon". 252 EVs (half), plain items (no Choice item, Life Orb or Focus Sash), one of each per Trainer. AI: no knowledge
+   of the foes' sets, no prediction, no mid-battle switching. No move here may hit the ally. */
+/* Test 101: the war gauntlet partner. His World Tournament team. Test 107 (the author: HO-OH "isnt golds officially
+   captured pokemon, but it will be on his team for this fight"): HO-OH in for TOGEKISS, and out first (it comes out
+   without a ball: src/pokeball.c). No Earthquake, so it never hits your side. */
+Ho-Oh @ Sitrus Berry
+Ability: Pressure
+Adamant Nature
+Level: 76
+EVs: 128 HP / 124 Atk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sacred Fire
+- Brave Bird
+- Extrasensory
+- Recover
+
+Typhlosion @ Charcoal
+Ability: Blaze
+Timid Nature
+Level: 75
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Eruption
+- Flamethrower
+- Focus Blast
+- Protect
+
+Suicune @ Leftovers
+Ability: Pressure
+Bold Nature
+Level: 74
+EVs: 128 HP / 124 Def
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Ice Beam
+- Calm Mind
+- Protect
+
+Raikou @ Magnet
+Ability: Pressure
+Timid Nature
+Level: 74
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Extrasensory
+- Shadow Ball
+- Protect
+
+Entei @ Lum Berry
+Ability: Pressure
+Adamant Nature
+Level: 74
+EVs: 4 HP / 128 Atk / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sacred Fire
+- Stone Edge
+- Extreme Speed
+- Protect
+
+Lugia @ Sharp Beak
+Ability: Pressure
+Timid Nature
+Level: 76
+EVs: 128 HP / 124 SpA
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aeroblast
+- Psychic
+- Ice Beam
+- Recover
+
+=== PARTNER_AOL_LUCAS_WAR ===
+Name: Lucas
+Class: Pkmn Trainer 1
+Pic: Sinnoh Lucas
+Gender: Male
+Music: Male
+AI: Basic Trainer / Smart Mon Choices / HP Aware
+
+/* Test 211: "give them the proper ai evs items but make them substantially less smart and strong as
+   they'll be in the world tornament otherwise these fights will be too easy. Make them not use moves that will hurt your
+   pokemon". 252 EVs (half), plain items (no Choice item, Life Orb or Focus Sash), one of each per Trainer. AI: no knowledge
+   of the foes' sets, no prediction, no mid-battle switching. No move here may hit the ally. */
+/* Test 101: the Cyrus battle partner. His World Tournament team; test 105: REGIGIGAS in for
+   FLOATZEL and out in front, it stands beside him through the war until this battle. */
+Regigigas @ Leftovers
+Ability: Slow Start
+Adamant Nature
+Level: 75
+EVs: 128 HP / 124 Atk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- Knock Off
+- Drain Punch
+- Protect
+
+Infernape @ Black Belt
+Ability: Blaze
+Jolly Nature
+Level: 75
+EVs: 4 HP / 128 Atk / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flare Blitz
+- Close Combat
+- Fake Out
+- Protect
+
+Luxray @ Magnet
+Ability: Intimidate
+Adamant Nature
+Level: 74
+EVs: 4 HP / 128 Atk / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wild Charge
+- Crunch
+- Ice Fang
+- Protect
+
+Staraptor @ Sharp Beak
+Ability: Intimidate
+Jolly Nature
+Level: 74
+EVs: 4 HP / 128 Atk / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Protect
+
+Lucario @ Metal Coat
+Ability: Inner Focus
+Timid Nature
+Level: 74
+EVs: 4 HP / 128 SpA / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Protect
+
+Gallade @ Sitrus Berry
+Ability: Sharpness
+Adamant Nature
+Level: 73
+EVs: 4 HP / 128 Atk / 120 Spe
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psycho Cut
+- Close Combat
+- Leaf Blade
+- Protect
+
+=== PARTNER_AOL_ASH_SINNOH ===
+Name: Ash
+Class: Pkmn Trainer 1
+Pic: Ash Sinnoh
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_PIKACHU @ ITEM_LIGHT_BALL
+Level: 49
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- MOVE_THUNDERBOLT
+- MOVE_IRON_TAIL
+- MOVE_QUICK_ATTACK
+- MOVE_ELECTRO_BALL
+
+SPECIES_MONFERNO
+Level: 48
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- MOVE_FLAME_WHEEL
+- MOVE_MACH_PUNCH
+- MOVE_FLAMETHROWER
+- MOVE_DIG
+
+SPECIES_STARAPTOR
+Level: 48
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- MOVE_BRAVE_BIRD
+- MOVE_CLOSE_COMBAT
+- MOVE_AERIAL_ACE
+- MOVE_QUICK_ATTACK
+
+=== PARTNER_AOL_ASH_KANTO ===
+Name: Ash
+Class: Pkmn Trainer 1
+Pic: Ash Kanto
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_PIKACHU
+Level: 18
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- MOVE_THUNDER_SHOCK
+- MOVE_QUICK_ATTACK
+- MOVE_TAIL_WHIP
+- MOVE_THUNDER_WAVE
+
+SPECIES_METAPOD
+Level: 16
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- MOVE_HARDEN
+- MOVE_TACKLE
+- MOVE_STRING_SHOT
+
+SPECIES_PIDGEOTTO
+Level: 17
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- MOVE_GUST
+- MOVE_QUICK_ATTACK
+- MOVE_SAND_ATTACK
+- MOVE_TACKLE
+
+=== PARTNER_AOL_BRENDAN_TOWER ===
+Name: Brendan
+Class: Pkmn Trainer 1
+Pic: Rs Brendan
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+/* Test 122: BRENDAN in JOHTO, around JOHTO's seventh BADGE. */
+Sceptile
+Jolly Nature
+Level: 49
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Leaf Blade
+- Dragon Claw
+- Quick Attack
+- X-Scissor
+
+Breloom
+Adamant Nature
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Mach Punch
+- Seed Bomb
+- Spore
+- Rock Tomb
+
+Pelipper
+Modest Nature
+Level: 47
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Scald
+- Air Slash
+- Protect
+- Roost
+
+
+=== PARTNER_AOL_GOLD_BELL ===
+Name: Gold
+Class: Pkmn Trainer 1
+Pic: Hg Gold
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+SPECIES_TYPHLOSION
+Level: 56
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_FLAMETHROWER
+- MOVE_SWIFT
+- MOVE_FOCUS_BLAST
+- MOVE_EXTRASENSORY
+
+SPECIES_GYARADOS
+Level: 54
+Shiny: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_WATERFALL
+- MOVE_CRUNCH
+- MOVE_ICE_FANG
+- MOVE_DRAGON_DANCE
+
+SPECIES_TOGEKISS
+Level: 54
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- MOVE_AIR_SLASH
+- MOVE_AURA_SPHERE
+- MOVE_ANCIENT_POWER
+- MOVE_SHADOW_BALL

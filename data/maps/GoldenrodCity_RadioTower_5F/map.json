@@ -1,0 +1,193 @@
+{
+  "id": "MAP_GOLDENROD_CITY_RADIO_TOWER_5F",
+  "name": "GoldenrodCity_RadioTower_5F",
+  "layout": "LAYOUT_GOLDENROD_CITY_RADIO_TOWER_5F",
+  "music": "MUS_HG_GOLDENROD",
+  "region_map_section": "MAPSEC_GOLDENROD_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_AOL_RADIO_ARCHER",
+      "graphics_id": "OBJ_EVENT_GFX_HG_ARCHER",
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_ASH_SCENE"
+    },
+    {
+      "local_id": "LOCALID_AOL_RADIO_SILVER",
+      "graphics_id": "OBJ_EVENT_GFX_HG_SILVER",
+      "x": 12,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_ASH_SCENE"
+    },
+    {
+      "local_id": "LOCALID_AOL_RADIO_FAKE",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AoL_EventScript_RadioFakeDirector",
+      "flag": "FLAG_AOL_HIDE_RADIO_FAKE"
+    },
+    {
+      "local_id": "LOCALID_AOL_RADIO_MEOWTH",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MEOWTH)",
+      "x": 9,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_ASH_SCENE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 12,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AoL_EventScript_RadioDirector",
+      "flag": "FLAG_AOL_HIDE_RADIO_DIRECTOR"
+    },
+    {
+      "local_id": "LOCALID_AOL_RADIO_ARIANA",
+      "graphics_id": "OBJ_EVENT_GFX_HG_ARIANA",
+      "x": 26,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_ASH_SCENE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 11,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_CITY_RADIO_TOWER_4F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_GOLDENROD_CITY_RADIO_TOWER_4F",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_AOL_SILVER",
+      "var_value": "3",
+      "script": "AoL_EventScript_RadioTop"
+    }
+  ],
+  "bg_events": [],
+  "region": "REGION_JOHTO"
+}

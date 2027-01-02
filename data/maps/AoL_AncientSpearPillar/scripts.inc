@@ -1,0 +1,3 @@
+AoL_AncientSpearPillar_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, AoL_EventScript_TimeRiftOnTransition
+	.byte 0

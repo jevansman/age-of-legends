@@ -1,0 +1,225 @@
+{
+  "id": "MAP_LAKE_ACUITY",
+  "name": "LakeAcuity",
+  "layout": "LAYOUT_LAKE_ACUITY",
+  "music": "MUS_DPP_LAKE",
+  "region_map_section": "MAPSEC_LAKE_ACUITY",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 30,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_HURRICANE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_LAKEACUITY_TM_BLIZZARD"
+    },
+    {
+      "local_id": "LOCALID_SN_ACUITY_JUPITER",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_JUPITER",
+      "x": 7,
+      "y": 43,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeAcuity_EventScript_SNScene",
+      "flag": "FLAG_SN_HIDE_ACUITY_JUPITER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 30,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_HYDRO_PUMP",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_SN_LAKEACUITY_TM14"
+    },
+    {
+      "local_id": "LOCALID_AOL_ASH_SACUITY",
+      "graphics_id": "OBJ_EVENT_GFX_ASH_SINNOH",
+      "x": 9,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SN_HIDE_ACUITY_JUPITER"
+    },
+    {
+      "local_id": "LOCALID_AOL_PIKACHU_SACUITY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PIKACHU)",
+      "x": 8,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SN_HIDE_ACUITY_JUPITER"
+    },
+    {
+      "local_id": "LOCALID_AOL_BROCK_SACUITY",
+      "graphics_id": "OBJ_EVENT_GFX_BROCK",
+      "x": 10,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SN_HIDE_ACUITY_JUPITER"
+    },
+    {
+      "local_id": "LOCALID_AOL_DAWN_SACUITY",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_DAWN",
+      "x": 11,
+      "y": 46,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_SN_HIDE_ACUITY_JUPITER"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 43,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_TM_MEGAHORN",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_LAKEACUITY_LOWWATER_TM14"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 23,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_ACUITY_CAVERN",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_ACUITY_LAKEFRONT",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 49,
+      "elevation": 0,
+      "dest_map": "MAP_ACUITY_LAKEFRONT",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 47,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeAcuityHint"
+    }
+  ],
+  "bg_events": []
+}

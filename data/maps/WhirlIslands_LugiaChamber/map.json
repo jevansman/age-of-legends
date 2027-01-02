@@ -1,0 +1,253 @@
+{
+  "id": "MAP_WHIRL_ISLANDS_LUGIA_CHAMBER",
+  "name": "WhirlIslands_LugiaChamber",
+  "layout": "LAYOUT_WHIRL_ISLANDS_LUGIA_CHAMBER",
+  "music": "MUS_HG_UNION_CAVE",
+  "region_map_section": "MAPSEC_WHIRL_ISLANDS",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_AOL_WI_PETREL",
+      "graphics_id": "OBJ_EVENT_GFX_HG_PETREL",
+      "x": 29,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_WHIRL_ROCKETS"
+    },
+    {
+      "local_id": "LOCALID_AOL_WI_GRUNT1",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 27,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_WHIRL_ROCKETS"
+    },
+    {
+      "local_id": "LOCALID_AOL_WI_GRUNT2",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 31,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_WHIRL_ROCKETS"
+    },
+    {
+      "local_id": "LOCALID_AOL_WI_PYLON",
+      "graphics_id": "OBJ_EVENT_GFX_AOL_ROCKET_PYLON",
+      "x": 29,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_WHIRL_ROCKETS"
+    },
+    {
+      "local_id": "LOCALID_AOL_WI_LUGIA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(LUGIA)",
+      "x": 29,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_LEGEND_EVENT_MONS"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 29,
+      "y": 35,
+      "elevation": 0,
+      "dest_map": "MAP_WHIRL_ISLANDS_DESCENT",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "AoL_EventScript_WI_Chamber"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 28,
+      "y": 19,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "AoL_EventScript_LugiaInscription"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 19,
+      "elevation": 3,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "AoL_EventScript_LugiaInscription"
+    }
+  ],
+  "region": "REGION_JOHTO"
+}

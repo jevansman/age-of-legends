@@ -1,0 +1,140 @@
+{
+  "id": "MAP_LAKE_VERITY_CAVERN",
+  "name": "LakeVerity_Cavern",
+  "layout": "LAYOUT_LAKE_VERITY_CAVERN",
+  "music": "MUS_DPP_LAKE",
+  "region_map_section": "MAPSEC_LAKE_VERITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MESPRIT)",
+      "x": 12,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeVerity_Cavern_EventScript_SNMESPRIT",
+      "flag": "FLAG_SN_HIDE_MESPRIT"
+    },
+    {
+      "local_id": "LOCALID_AOL_LVE_COMMANDER",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_MARS",
+      "x": 19,
+      "y": 20,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_LAKE_SCENE"
+    },
+    {
+      "local_id": "LOCALID_AOL_LVE_MEWTWO",
+      "graphics_id": "OBJ_EVENT_GFX_MEWTWO",
+      "x": 21,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_LAKE_SCENE"
+    },
+    {
+      "local_id": "LOCALID_AOL_LVE_LEGEND",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_MON_MESPRIT",
+      "x": 14,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_LAKE_LEGEND"
+    },
+    {
+      "local_id": "LOCALID_AOL_LVE_ASH",
+      "graphics_id": "OBJ_EVENT_GFX_ASH_SINNOH",
+      "x": 10,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_LAKE_SCENE"
+    },
+    {
+      "local_id": "LOCALID_AOL_LVE_PIKACHU",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PIKACHU)",
+      "x": 11,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_LAKE_SCENE"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 15,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_VERITY",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeVerityScene"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeVerityScene"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_TEMP_F",
+      "var_value": "0",
+      "script": "AoL_EventScript_LakeVerityScene"
+    }
+  ],
+  "bg_events": []
+}

@@ -1,0 +1,150 @@
+{
+  "id": "MAP_FLOWER_PARADISE",
+  "name": "FlowerParadise",
+  "layout": "LAYOUT_FLOWER_PARADISE",
+  "music": "MUS_DPP_FLOAROMA",
+  "region_map_section": "MAPSEC_FLOWER_PARADISE",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_SEABREAK_PATH_NORTH",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_AOL_PARADISE_LUCAS",
+      "graphics_id": "OBJ_EVENT_GFX_SINNOH_LUCAS",
+      "x": 15,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_RIFT_LUCAS"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_5",
+      "var_value": "0",
+      "script": "AoL_EventScript_EnterSpaceRift"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_6",
+      "var_value": "0",
+      "script": "AoL_EventScript_PalkiaRipOpens"
+    }
+  ],
+  "bg_events": []
+}

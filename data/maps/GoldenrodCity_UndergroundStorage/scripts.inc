@@ -1,0 +1,4 @@
+GoldenrodCity_UndergroundStorage_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, AoL_EventScript_UndergroundStorageState
+	.byte 0
+

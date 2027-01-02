@@ -1,0 +1,114 @@
+{
+  "id": "MAP_EMBEDDED_TOWER",
+  "name": "EmbeddedTower",
+  "layout": "LAYOUT_EMBEDDED_TOWER",
+  "music": "MUS_HG_ROUTE47",
+  "region_map_section": "MAPSEC_EMBEDDED_TOWER",
+  "requires_flash": false,
+  "weather": "WEATHER_SHADE",
+  "map_type": "MAP_TYPE_UNDERGROUND",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [],
+  "object_events": [
+    {
+      "local_id": "LOCALID_AOL_TOWER_STEVEN",
+      "graphics_id": "OBJ_EVENT_GFX_STEVEN",
+      "x": 13,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_ASH_SCENE"
+    },
+    {
+      "local_id": "LOCALID_AOL_TOWER_BRENDAN",
+      "graphics_id": "OBJ_EVENT_GFX_LINK_RS_BRENDAN",
+      "x": 15,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_ASH_SCENE"
+    },
+    {
+      "local_id": "LOCALID_AOL_TOWER_GRUNT1",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "x": 13,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_TOWER_ROCKETS"
+    },
+    {
+      "local_id": "LOCALID_AOL_TOWER_GRUNT2",
+      "graphics_id": "OBJ_EVENT_GFX_ROCKET_F",
+      "x": 15,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_TOWER_ROCKETS"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 14,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE47",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_AOL_JOHTO_STORY",
+      "var_value": "0",
+      "script": "AoL_EventScript_ET_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_AOL_JOHTO_STORY",
+      "var_value": "0",
+      "script": "AoL_EventScript_ET_Scene"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 22,
+      "elevation": 3,
+      "var": "VAR_AOL_JOHTO_STORY",
+      "var_value": "0",
+      "script": "AoL_EventScript_ET_Scene"
+    }
+  ],
+  "bg_events": [],
+  "region": "REGION_JOHTO"
+}

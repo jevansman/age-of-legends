@@ -1,0 +1,440 @@
+{
+  "id": "MAP_LAKE_OF_RAGE",
+  "name": "LakeOfRage",
+  "layout": "LAYOUT_LAKE_OF_RAGE",
+  "music": "MUS_HG_ROUTE42",
+  "region_map_section": "MAPSEC_LAKE_OF_RAGE",
+  "requires_flash": false,
+  "weather": "WEATHER_RAIN_THUNDERSTORM",
+  "map_type": "MAP_TYPE_CITY",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_ROUTE43",
+      "offset": 16,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 37,
+      "y": 36,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeOfRage_EventScript_Chat1",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 25,
+      "y": 38,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeOfRage_EventScript_Trainer2",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_1",
+      "x": 32,
+      "y": 35,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeOfRage_EventScript_Chat3",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 3,
+      "y": 39,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 6,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "6",
+      "script": "LakeOfRage_EventScript_Trainer4",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_COOLTRAINER_M",
+      "x": 42,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 4,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "4",
+      "script": "LakeOfRage_EventScript_Trainer5",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 21,
+      "y": 3,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_FULL_RESTORE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_JOHTO_LAKEOFRAGE_9"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 37,
+      "y": 1,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MAX_REVIVE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_JOHTO_LAKEOFRAGE_10"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_POKE_BALL",
+      "x": 54,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_RED_FLUTE",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_ITEM_JOHTO_LAKEOFRAGE_11"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SKARMORY)",
+      "x": 52,
+      "y": 37,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(FURRET)",
+      "x": 16,
+      "y": 0,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_RIGHT_AND_LEFT",
+      "movement_range_x": 7,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HG_SUPER_NERD",
+      "x": 46,
+      "y": 32,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LakeOfRage_EventScript_Chat6",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_AOL_MISTY_JLAKE_OF_RAGE",
+      "graphics_id": "OBJ_EVENT_GFX_MISTY",
+      "x": 14,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_ASH_SCENE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HG_GOLD",
+      "x": 30,
+      "y": 42,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AoL_EventScript_LakeGold",
+      "flag": "FLAG_AOL_HIDE_LAKE_GOLD",
+      "local_id": "LOCALID_AOL_LAKE_GOLD"
+    },
+    {
+      "type": "object",
+      "local_id": "LOCALID_AOL_LAKE_SUICUNE",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SUICUNE)",
+      "x": 30,
+      "y": 32,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_AOL_HIDE_LAKE_SUICUNE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HG_GOLD",
+      "x": 30,
+      "y": 42,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AoL_EventScript_RM_GOLD",
+      "flag": "FLAG_AOL_HIDE_RM_GOLD"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 39,
+      "y": 41,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_OF_RAGE_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 4,
+      "elevation": 0,
+      "dest_map": "MAP_LAKE_OF_RAGE_HOUSE1",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Left3"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Left3"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Left3"
+    },
+    {
+      "type": "trigger",
+      "x": 30,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Left3"
+    },
+    {
+      "type": "trigger",
+      "x": 37,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Left3"
+    },
+    {
+      "type": "trigger",
+      "x": 38,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Left3"
+    },
+    {
+      "type": "trigger",
+      "x": 39,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Left3"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Right3"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 26,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 28,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 29,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 34,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    },
+    {
+      "type": "trigger",
+      "x": 36,
+      "y": 44,
+      "elevation": 3,
+      "var": "VAR_AOL_ASH_JOHTO",
+      "var_value": "4",
+      "script": "AoL_EventScript_AshJLAKE_OF_RAGE_Up3"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 36,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LakeOfRage_EventScript_Sign7"
+    },
+    {
+      "type": "sign",
+      "x": 37,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "LakeOfRage_EventScript_Sign8"
+    }
+  ],
+  "region": "REGION_JOHTO"
+}
